@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.9.0](https://github.com/yanjinbin/zashboard/compare/v4.8.0...v4.9.0) (2026-11-29)
+
+
+### Features
+
+* set default zh-CN language and speedtest/hostname defaults ([4610e8a](https://github.com/yanjinbin/zashboard/commit/4610e8ab83e4bf8e8a2469d585eb3f57e376e080))
+
 ## [4.8.0](https://github.com/yanjinbin/zashboard/compare/v4.7.0...v4.8.0) (2026-11-28)
 
 
