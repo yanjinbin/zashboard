@@ -150,12 +150,7 @@ if (migratedDarkTheme !== darkTheme.value) {
   darkTheme.value = migratedDarkTheme
 }
 
-export const language = useStorage<LANG>(
-  'config/language',
-  Object.values(LANG).includes(navigator.language as LANG)
-    ? (navigator.language as LANG)
-    : LANG.EN_US,
-)
+export const language = useStorage<LANG>('config/language', LANG.ZH_CN)
 export const isSidebarCollapsedConfig = useStorage('config/is-sidebar-collapsed', false)
 export const isSidebarCollapsed = computed({
   get: () => {
@@ -316,7 +311,7 @@ export const proxyFolderMode = useStorage<FOLDER_MODE>(
 
 export const speedtestUrl = useStorage<string>('config/speedtest-url', TEST_URL)
 export const independentLatencyTest = useStorage('config/independent-latency-test', false)
-export const speedtestTimeout = useStorage<number>('config/speedtest-timeout', 5000)
+export const speedtestTimeout = useStorage<number>('config/speedtest-timeout', 3000)
 export const speedtestMode = useStorage<SPEEDTEST_MODE>(
   'config/speedtest-mode',
   SPEEDTEST_MODE.DASHBOARD,
@@ -341,7 +336,7 @@ export const disableProxiesPageTextSelect = useStorage(
 )
 export const proxyPreviewType = useStorage('config/proxy-preview-type', PROXY_PREVIEW_TYPE.AUTO)
 export const hideUnavailableProxies = useStorage('config/hide-unavailable-proxies', true)
-export const lowLatency = useStorage('config/low-latency', 400)
+export const lowLatency = useStorage('config/low-latency', 600)
 export const mediumLatency = useStorage('config/medium-latency', 800)
 export const IPv6test = useStorage('config/ipv6-test', false)
 export const proxyCardSize = useStorage<PROXY_CARD_SIZE>(
@@ -416,7 +411,7 @@ export const connectionCardLines = useStorage<CONNECTIONS_TABLE_ACCESSOR_KEY[][]
 export const connectionSearchHistory = useStorage<string[]>('cache/connection-search-history', [])
 
 export const sourceIPLabelList = useStorage<SourceIPLabel[]>('config/source-ip-label-list', [])
-export const resolveClientHostname = useStorage('config/resolve-client-hostname', false)
+export const resolveClientHostname = useStorage('config/resolve-client-hostname', true)
 
 export const displayNowNodeInRule = useStorage('config/display-now-node-in-rule', true)
 export const displayLatencyInRule = useStorage('config/display-latency-in-rule', true)
