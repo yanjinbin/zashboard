@@ -695,6 +695,15 @@ const zhTW: LANG_MESSAGE = {
   vpsTaxiUnavailable: '介面暫時無法使用',
   vpsTaxiNetwork: '無法連線介面位址',
   vpsTaxiUnknown: '讀取流量失敗',
+
+  versions: '版本',
+  versionsHint: '選擇 zashboard 版本，下載 dist-cdn-fonts.zip 後替換主機上的 UI 目錄。',
+  versionsCurrent: '目前',
+  versionsLatest: '最新',
+  versionsPrerelease: '預發佈',
+  versionsDownload: '下載',
+  versionsEmpty: '暫無版本',
+  versionsNetwork: '無法取得版本列表',
 }
 
 export default zhTW

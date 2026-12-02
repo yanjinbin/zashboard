@@ -713,6 +713,16 @@ const ru: LANG_MESSAGE = {
   vpsTaxiUnavailable: 'API временно недоступен',
   vpsTaxiNetwork: 'Не удаётся подключиться к API',
   vpsTaxiUnknown: 'Не удалось прочитать трафик',
+
+  versions: 'Версии',
+  versionsHint:
+    'Выберите релиз zashboard, скачайте dist-cdn-fonts.zip и замените каталог UI на хосте.',
+  versionsCurrent: 'Текущая',
+  versionsLatest: 'Последняя',
+  versionsPrerelease: 'Предрелиз',
+  versionsDownload: 'Скачать',
+  versionsEmpty: 'Нет версий',
+  versionsNetwork: 'Не удалось загрузить релизы',
 }
 
 export default ru

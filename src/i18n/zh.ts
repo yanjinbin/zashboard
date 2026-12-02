@@ -695,6 +695,15 @@ const zh: LANG_MESSAGE = {
   vpsTaxiUnavailable: '接口暂时不可用',
   vpsTaxiNetwork: '无法连接接口地址',
   vpsTaxiUnknown: '读取流量失败',
+
+  versions: '版本',
+  versionsHint: '选择 zashboard 版本，下载 dist-cdn-fonts.zip 后替换主机上的 UI 目录。',
+  versionsCurrent: '当前',
+  versionsLatest: '最新',
+  versionsPrerelease: '预发布',
+  versionsDownload: '下载',
+  versionsEmpty: '暂无版本',
+  versionsNetwork: '无法获取版本列表',
 }
 
 export default zh

@@ -710,6 +710,16 @@ const en = {
   vpsTaxiUnavailable: 'API is temporarily unavailable',
   vpsTaxiNetwork: 'Cannot reach the API endpoint',
   vpsTaxiUnknown: 'Failed to read traffic',
+
+  versions: 'Versions',
+  versionsHint:
+    'Pick a zashboard release, download dist-cdn-fonts.zip, then replace the UI directory on the host.',
+  versionsCurrent: 'Current',
+  versionsLatest: 'Latest',
+  versionsPrerelease: 'Pre-release',
+  versionsDownload: 'Download',
+  versionsEmpty: 'No releases',
+  versionsNetwork: 'Cannot load releases',
 }
 
 export type LANG_MESSAGE = typeof en
