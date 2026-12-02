@@ -695,30 +695,6 @@ const zhTW: LANG_MESSAGE = {
   vpsTaxiUnavailable: '介面暫時無法使用',
   vpsTaxiNetwork: '無法連線介面位址',
   vpsTaxiUnknown: '讀取流量失敗',
-
-  komari: 'Komari',
-  komariHint:
-    '公開的 Komari API 位址，面板直接請求 /api/nodes 和 /api/clients；Komari 前置代理需要回應 CORS 標頭。',
-  komariLive: '即時',
-  komariDisconnected: '連線中斷',
-  komariUpdatedAt: '更新於 {time}',
-  komariNoNodes: '暫無節點',
-  komariNetwork: '無法連線 Komari API',
-  komariCpu: 'CPU',
-  komariMemory: '記憶體',
-  komariDisk: '磁碟',
-  komariLoad: '負載',
-  komariUptime: '運行',
-  komariNodes: '節點',
-  komariOnlineNodes: '線上',
-  komariTrafficNow: '目前速率',
-  komariTrafficTotal: '累計流量',
-  komariTrafficCycle: '本週期流量',
-  komariTrafficReset: '{time} 重置',
-  komariTrafficRemaining: '剩餘 {value}',
-  komariIncoming: '進',
-  komariOutgoing: '出',
-  komariNoData: '等待資料',
 }
 
 export default zhTW

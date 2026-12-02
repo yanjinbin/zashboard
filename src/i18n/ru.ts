@@ -713,30 +713,6 @@ const ru: LANG_MESSAGE = {
   vpsTaxiUnavailable: 'API временно недоступен',
   vpsTaxiNetwork: 'Не удаётся подключиться к API',
   vpsTaxiUnknown: 'Не удалось прочитать трафик',
-
-  komari: 'Komari',
-  komariHint:
-    'Публичный API Komari. Панель запрашивает /api/nodes и /api/clients напрямую; обратный прокси Komari должен отвечать заголовками CORS.',
-  komariLive: 'В реальном времени',
-  komariDisconnected: 'Соединение потеряно',
-  komariUpdatedAt: 'Обновлено {time}',
-  komariNoNodes: 'Нет узлов',
-  komariNetwork: 'Не удаётся подключиться к API Komari',
-  komariCpu: 'CPU',
-  komariMemory: 'Память',
-  komariDisk: 'Диск',
-  komariLoad: 'Нагрузка',
-  komariUptime: 'Аптайм',
-  komariNodes: 'Узлы',
-  komariOnlineNodes: 'онлайн',
-  komariTrafficNow: 'Текущая скорость',
-  komariTrafficTotal: 'Всего трафика',
-  komariTrafficCycle: 'Текущий период',
-  komariTrafficReset: 'Сброс {time}',
-  komariTrafficRemaining: 'Осталось {value}',
-  komariIncoming: 'вход',
-  komariOutgoing: 'исход',
-  komariNoData: 'Ожидание данных',
 }
 
 export default ru

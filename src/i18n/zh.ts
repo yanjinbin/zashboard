@@ -695,30 +695,6 @@ const zh: LANG_MESSAGE = {
   vpsTaxiUnavailable: '接口暂时不可用',
   vpsTaxiNetwork: '无法连接接口地址',
   vpsTaxiUnknown: '读取流量失败',
-
-  komari: 'Komari',
-  komariHint:
-    '公开的 Komari API 地址，面板直接请求 /api/nodes 和 /api/clients；Komari 前置反代需要返回 CORS 头。',
-  komariLive: '实时',
-  komariDisconnected: '连接中断',
-  komariUpdatedAt: '更新于 {time}',
-  komariNoNodes: '暂无节点',
-  komariNetwork: '无法连接 Komari API',
-  komariCpu: 'CPU',
-  komariMemory: '内存',
-  komariDisk: '磁盘',
-  komariLoad: '负载',
-  komariUptime: '运行',
-  komariNodes: '节点',
-  komariOnlineNodes: '在线',
-  komariTrafficNow: '当前速率',
-  komariTrafficTotal: '累计流量',
-  komariTrafficCycle: '本周期流量',
-  komariTrafficReset: '{time} 重置',
-  komariTrafficRemaining: '剩余 {value}',
-  komariIncoming: '进',
-  komariOutgoing: '出',
-  komariNoData: '等待数据',
 }
 
 export default zh
