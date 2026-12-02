@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.14.1](https://github.com/yanjinbin/zashboard/compare/v4.14.0...v4.14.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **versions:** only allow upgrades to newer releases ([0bca28b](https://github.com/yanjinbin/zashboard/commit/0bca28bae52ae96e552e7774b87e0ca0a2ee4f9b))
+
 ## [4.14.0](https://github.com/yanjinbin/zashboard/compare/v4.13.0...v4.14.0) (2026-12-02)
 
 
