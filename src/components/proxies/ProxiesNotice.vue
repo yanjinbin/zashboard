@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="visible"
-    class="border-warning/30 bg-base-100/90 fixed top-16 right-3 z-20 flex h-9 w-[min(430px,calc(100vw-1.5rem))] items-center gap-2 overflow-hidden rounded-full border px-3 shadow-sm backdrop-blur-md"
+    class="border-warning/30 bg-warning/10 hidden h-9 w-[360px] shrink-0 items-center gap-2 overflow-hidden rounded-full border px-3 md:flex"
   >
     <InformationCircleIcon class="text-warning h-4 w-4 shrink-0" />
     <div class="marquee min-w-0 flex-1 overflow-hidden">

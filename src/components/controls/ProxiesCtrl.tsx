@@ -49,6 +49,7 @@ import SegmentedControl from '../common/SegmentedControl.vue'
 import SelectInput from '../common/SelectInput.vue'
 import TextInput from '../common/TextInput.vue'
 import DaeEntryModal from '../proxies/DaeEntryModal.vue'
+import ProxiesNotice from '../proxies/ProxiesNotice.vue'
 
 export default defineComponent({
   name: 'ProxiesCtrl',
@@ -377,7 +378,10 @@ export default defineComponent({
         <div class="flex gap-2 p-2">
           {hasProviders.value && tabs}
           {modeSelect}
-          <div class="flex flex-1">{searchInput}</div>
+          <div class="flex flex-1 gap-2">
+            {searchInput}
+            <ProxiesNotice />
+          </div>
           {upgradeAllIcon}
           {settingsModal}
           {manageEntriesIcon}
