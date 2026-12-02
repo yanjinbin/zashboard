@@ -2,6 +2,18 @@
 
 # Changelog
 
+## [4.10.0](https://github.com/yanjinbin/zashboard/compare/v4.9.0...v4.10.0) (2026-12-02)
+
+
+### Features
+
+* **proxies:** add evening-peak relay group switch notice ([d24d89e](https://github.com/yanjinbin/zashboard/commit/d24d89e3d239a43e4c1dc84ceacde3bc728fc760))
+
+
+### Bug Fixes
+
+* **proxies:** place relay notice inside the control bar ([69bd82f](https://github.com/yanjinbin/zashboard/commit/69bd82f9479a4b6e46e9b3181d5b59ef7a5aabec))
+
 ## [4.9.0](https://github.com/yanjinbin/zashboard/compare/v4.8.0...v4.9.0) (2026-11-29)
 
 
