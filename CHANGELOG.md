@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.13.0](https://github.com/yanjinbin/zashboard/compare/v4.12.1...v4.13.0) (2026-12-02)
+
+
+### Features
+
+* **versions:** browse and download release builds ([2746189](https://github.com/yanjinbin/zashboard/commit/27461893faa1c4f81092e90095863c5364aa4dcf))
+
 ## [4.12.1](https://github.com/yanjinbin/zashboard/compare/v4.12.0...v4.12.1) (2026-12-02)
 
 
