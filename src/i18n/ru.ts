@@ -732,8 +732,8 @@ const ru: LANG_MESSAGE = {
   versionsUpgradeDone: 'Переключение запущено, перезагрузка',
   versionsUpgradeFailed: 'Не удалось переключить',
   versionsLatestAlready: 'Уже последняя версия',
-  oneClickClean: 'Очистить и перезапустить',
-  oneClickCleanSuccess: 'Кэш DNS и FakeIP очищен, конфиг перезагружен, ядро перезапущено',
+  oneClickClean: 'Очистить и горячо перезагрузить',
+  oneClickCleanSuccess: 'Кэш DNS и FakeIP очищен, конфиг перезагружен без разрыва соединений',
 }
 
 export default ru

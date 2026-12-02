@@ -60,8 +60,8 @@ const isOneClickCleaning = ref(false)
 const flushAllAndRestart = async () => {
   await flushDNSCache()
   await flushFakeIP()
+  // Hot reload keeps existing connections; a process restart would drop them.
   await reloadConfigs()
-  await restartCore()
 }
 
 const runOnce = async (
