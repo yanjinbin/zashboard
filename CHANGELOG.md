@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.12.0](https://github.com/yanjinbin/zashboard/compare/v4.11.0...v4.12.0) (2026-12-02)
+
+
+### Features
+
+* **komari:** show billing cycle traffic from vps-taxi ([2a2583a](https://github.com/yanjinbin/zashboard/commit/2a2583adb77d6378f5f480e0a59112dd3858704b))
+
 ## [4.11.0](https://github.com/yanjinbin/zashboard/compare/v4.10.2...v4.11.0) (2026-12-02)
 
 
