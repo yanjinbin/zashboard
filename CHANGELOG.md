@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.14.0](https://github.com/yanjinbin/zashboard/compare/v4.13.0...v4.14.0) (2026-12-02)
+
+
+### Features
+
+* **settings:** add dashboard version switcher ([f5a6c59](https://github.com/yanjinbin/zashboard/commit/f5a6c5973c420691ec6562d37c277da5f9ff07d8))
+
 ## [4.13.0](https://github.com/yanjinbin/zashboard/compare/v4.12.1...v4.13.0) (2026-12-02)
 
 
