@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.10.1](https://github.com/yanjinbin/zashboard/compare/v4.10.0...v4.10.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **proxies:** clarify the relay notice wording ([e0569bf](https://github.com/yanjinbin/zashboard/commit/e0569bfcf812128700ddef99fd390606d06d90fd))
+
 ## [4.10.0](https://github.com/yanjinbin/zashboard/compare/v4.9.0...v4.10.0) (2026-12-02)
 
 
