@@ -12,6 +12,7 @@
       @scroll.passive="handleScroll"
     >
       <ProxiesCtrl />
+      <ProxiesNotice />
       <FolderTopBar v-if="foldersUiVisible" />
       <div
         ref="columnsRef"
@@ -45,6 +46,7 @@
 import { proxiesTabShow } from '@/store/proxies'
 import VirtualColumn from '@/components/common/VirtualColumn.vue'
 import ProxiesCtrl from '@/components/controls/ProxiesCtrl'
+import ProxiesNotice from '@/components/proxies/ProxiesNotice.vue'
 import FolderManagerPanel from '@/components/proxies/folders/FolderManagerPanel.vue'
 import FolderTopBar from '@/components/proxies/folders/FolderTopBar.vue'
 import ProxyGroup from '@/components/proxies/ProxyGroup.vue'
