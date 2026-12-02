@@ -713,6 +713,8 @@ const zhTW: LANG_MESSAGE = {
   versionsUpgradeDone: '已發起升級，正在重新整理',
   versionsUpgradeFailed: '升級失敗',
   versionsLatestAlready: '已是最新版本',
+  oneClickClean: '一鍵清理並重啟',
+  oneClickCleanSuccess: '已清空 DNS 與 FakeIP，重載配置並重啟核心',
 }
 
 export default zhTW

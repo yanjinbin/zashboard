@@ -729,6 +729,8 @@ const en = {
   versionsUpgradeDone: 'Upgrade requested, reloading',
   versionsUpgradeFailed: 'Upgrade failed',
   versionsLatestAlready: 'Already up to date',
+  oneClickClean: 'Clean & restart',
+  oneClickCleanSuccess: 'DNS and FakeIP cleared, configs reloaded, core restarted',
 }
 
 export type LANG_MESSAGE = typeof en

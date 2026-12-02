@@ -84,6 +84,12 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         section: 'settingsSectionCoreOperations',
       },
       {
+        key: `${SETTINGS_MENU_KEY.backend}.oneClickClean`,
+        label: 'oneClickClean',
+        section: 'settingsSectionCoreOperations',
+        keywords: ['flush', 'dns', 'fakeip', 'restart', 'reload'],
+      },
+      {
         key: `${SETTINGS_MENU_KEY.backend}.flushSmartWeights`,
         label: 'flushSmartWeights',
         section: 'settingsSectionCoreOperations',

@@ -713,6 +713,8 @@ const zh: LANG_MESSAGE = {
   versionsUpgradeDone: '已发起升级，正在刷新',
   versionsUpgradeFailed: '升级失败',
   versionsLatestAlready: '已是最新版本',
+  oneClickClean: '一键清理并重启',
+  oneClickCleanSuccess: '已清空 DNS 与 FakeIP，重载配置并重启核心',
 }
 
 export default zh

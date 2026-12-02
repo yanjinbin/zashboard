@@ -21,6 +21,7 @@ import {
   ArrowPathIcon,
   ArrowPathRoundedSquareIcon,
   ArrowUpCircleIcon,
+  BoltIcon,
   DocumentTextIcon,
   PencilSquareIcon,
   TrashIcon,
@@ -54,6 +55,14 @@ const isGeoUpdating = ref(false)
 const isDNSCacheFlushing = ref(false)
 const isFakeIPFlushing = ref(false)
 const isSmartWeightsFlushing = ref(false)
+const isOneClickCleaning = ref(false)
+
+const flushAllAndRestart = async () => {
+  await flushDNSCache()
+  await flushFakeIP()
+  await reloadConfigs()
+  await restartCore()
+}
 
 const runOnce = async (
   label: string,
@@ -184,6 +193,24 @@ export const backendActions = computed<BackendAction[]>(() => {
       running: isFakeIPFlushing.value,
       opensModal: false,
       run: () => runOnce('flushFakeIP', isFakeIPFlushing, flushFakeIP, 'flushFakeIPSuccess'),
+    })
+  }
+
+  if (activeBackend.value?.type === 'clash') {
+    actions.push({
+      key: k.oneClickClean,
+      label: 'oneClickClean',
+      icon: BoltIcon,
+      running: isOneClickCleaning.value,
+      opensModal: false,
+      run: () =>
+        runOnce(
+          'oneClickClean',
+          isOneClickCleaning,
+          flushAllAndRestart,
+          'oneClickCleanSuccess',
+          () => setTimeout(reloadAll, 2000),
+        ),
     })
   }
 
