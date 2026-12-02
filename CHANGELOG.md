@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.10.2](https://github.com/yanjinbin/zashboard/compare/v4.10.1...v4.10.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **proxies:** point relay notice at the backup group ([01ab4e1](https://github.com/yanjinbin/zashboard/commit/01ab4e1fe35281284a4e5a49848b6c0e47b9a3c1))
+
 ## [4.10.1](https://github.com/yanjinbin/zashboard/compare/v4.10.0...v4.10.1) (2026-12-02)
 
 
