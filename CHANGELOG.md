@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.11.0](https://github.com/yanjinbin/zashboard/compare/v4.10.2...v4.11.0) (2026-12-02)
+
+
+### Features
+
+* **komari:** add server monitoring page ([38e46f1](https://github.com/yanjinbin/zashboard/commit/38e46f17295166bbc0e74f6a7eebac3b51c5abd5))
+
 ## [4.10.2](https://github.com/yanjinbin/zashboard/compare/v4.10.1...v4.10.2) (2026-12-02)
 
 
