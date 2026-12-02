@@ -710,6 +710,25 @@ const en = {
   vpsTaxiUnavailable: 'API is temporarily unavailable',
   vpsTaxiNetwork: 'Cannot reach the API endpoint',
   vpsTaxiUnknown: 'Failed to read traffic',
+
+  komari: 'Komari',
+  komariHint:
+    'Public Komari API endpoint. The dashboard calls /api/nodes and /api/clients directly; the reverse proxy in front of Komari must answer CORS.',
+  komariLive: 'Live',
+  komariDisconnected: 'Disconnected',
+  komariUpdatedAt: 'Updated {time}',
+  komariNoNodes: 'No nodes',
+  komariNetwork: 'Cannot reach the Komari API',
+  komariCpu: 'CPU',
+  komariMemory: 'Memory',
+  komariDisk: 'Disk',
+  komariLoad: 'Load',
+  komariUptime: 'Uptime',
+  komariNodes: 'Nodes',
+  komariOnlineNodes: 'online',
+  komariTrafficNow: 'Current rate',
+  komariTrafficTotal: 'Total traffic',
+  komariNoData: 'Waiting for data',
 }
 
 export type LANG_MESSAGE = typeof en
