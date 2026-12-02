@@ -713,7 +713,7 @@ const en = {
 
   versions: 'Versions',
   versionsHint:
-    'Pick a zashboard release, download dist-cdn-fonts.zip, then replace the UI directory on the host.',
+    'Pick a zashboard release. Switching is limited to v4.14.0 and later; older builds do not include this switcher.',
   versionsCurrent: 'Current',
   versionsLatest: 'Latest',
   versionsPrerelease: 'Pre-release',
@@ -724,10 +724,10 @@ const en = {
   settingsMenuVersions: 'Versions',
   settingsDescriptionVersions: 'Switch the dashboard build, download any release',
   settingsSectionVersions: 'Dashboard version',
-  versionsUpgrade: 'Upgrade',
-  versionsUpgrading: 'Upgrading',
-  versionsUpgradeDone: 'Upgrade requested, reloading',
-  versionsUpgradeFailed: 'Upgrade failed',
+  versionsUpgrade: 'Switch',
+  versionsUpgrading: 'Switching',
+  versionsUpgradeDone: 'Switch requested, reloading',
+  versionsUpgradeFailed: 'Switch failed',
   versionsLatestAlready: 'Already up to date',
   oneClickClean: 'Clean & restart',
   oneClickCleanSuccess: 'DNS and FakeIP cleared, configs reloaded, core restarted',

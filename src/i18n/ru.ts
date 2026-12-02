@@ -716,7 +716,7 @@ const ru: LANG_MESSAGE = {
 
   versions: 'Версии',
   versionsHint:
-    'Выберите релиз zashboard, скачайте dist-cdn-fonts.zip и замените каталог UI на хосте.',
+    'Выберите релиз zashboard. Переключение доступно только для v4.14.0 и новее; старые сборки не содержат этот переключатель.',
   versionsCurrent: 'Текущая',
   versionsLatest: 'Последняя',
   versionsPrerelease: 'Предрелиз',
@@ -727,10 +727,10 @@ const ru: LANG_MESSAGE = {
   settingsMenuVersions: 'Версии',
   settingsDescriptionVersions: 'Сменить сборку панели и скачать любой релиз',
   settingsSectionVersions: 'Версия панели',
-  versionsUpgrade: 'Обновить',
-  versionsUpgrading: 'Обновление',
-  versionsUpgradeDone: 'Обновление запущено, перезагрузка',
-  versionsUpgradeFailed: 'Не удалось обновить',
+  versionsUpgrade: 'Переключить',
+  versionsUpgrading: 'Переключение',
+  versionsUpgradeDone: 'Переключение запущено, перезагрузка',
+  versionsUpgradeFailed: 'Не удалось переключить',
   versionsLatestAlready: 'Уже последняя версия',
   oneClickClean: 'Очистить и перезапустить',
   oneClickCleanSuccess: 'Кэш DNS и FakeIP очищен, конфиг перезагружен, ядро перезапущено',

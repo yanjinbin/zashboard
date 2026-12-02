@@ -114,23 +114,27 @@ const isNewer = (tag: string, base: string) => {
   return a3 > b3
 }
 
-// Upgrades only move forward: a downgrade could drop features added later,
-// including this version switcher itself.
-const newerReleases = computed(() =>
+// Builds below this one predate the version switcher, so downgrading to them
+// would remove the only way back. Every allowed target keeps the feature.
+const MIN_SWITCHABLE_VERSION = 'v4.14.0'
+
+const isAtLeast = (tag: string, base: string) => tag === base || isNewer(tag, base)
+
+const switchableReleases = computed(() =>
   releases.value.filter(
-    (release) => !release.prerelease && isNewer(release.tag_name, currentTag.value),
+    (release) => !release.prerelease && isAtLeast(release.tag_name, MIN_SWITCHABLE_VERSION),
   ),
 )
 
 const options = computed(() =>
-  newerReleases.value.map((release) => ({
+  switchableReleases.value.map((release) => ({
     value: release.tag_name,
     label: `${release.tag_name}  ${dayjs(release.published_at).format('YYYY-MM-DD')}`,
   })),
 )
 
 const canUpgrade = computed(
-  () => Boolean(selectedTag.value) && isNewer(selectedTag.value, currentTag.value),
+  () => Boolean(selectedTag.value) && selectedTag.value !== currentTag.value,
 )
 
 const load = async () => {
@@ -148,7 +152,7 @@ const load = async () => {
     releases.value = body.filter((release) => !release.draft)
 
     if (!selectedTag.value) {
-      selectedTag.value = newerReleases.value[0]?.tag_name ?? ''
+      selectedTag.value = switchableReleases.value[0]?.tag_name ?? ''
     }
 
     error.value = false
