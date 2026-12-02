@@ -47,7 +47,7 @@ type NoticeState = {
 
 const state = useStorage<NoticeState>(NOTICE_KEY, {})
 
-const text = `电信 / 联通宽带用户：晚高峰若 AI 专用节点不稳定或频繁掉线，可切换到「${GROUP_NAME}」。`
+const text = `电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到「${GROUP_NAME}」。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。`
 
 const today = () => {
   const d = new Date()
