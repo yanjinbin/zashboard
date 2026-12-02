@@ -37,7 +37,7 @@ import { proxiesTabShow } from '@/store/proxies'
 import { PROXY_TAB_TYPE } from '@/constant'
 import { computed } from 'vue'
 
-const GROUP_NAME = 'AI晚高峰电信联通优化组'
+const GROUP_NAME = 'AI晚高峰备用组（赔钱机场）'
 const NOTICE_KEY = 'config/proxies-relay-notice'
 
 type NoticeState = {
