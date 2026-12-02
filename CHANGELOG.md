@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.12.1](https://github.com/yanjinbin/zashboard/compare/v4.12.0...v4.12.1) (2026-12-02)
+
+
+### Reverts
+
+* remove komari monitoring page ([5c1a1fc](https://github.com/yanjinbin/zashboard/commit/5c1a1fc9e8023c1eb0aa3b4c54aa257990560bc3))
+
 ## [4.12.0](https://github.com/yanjinbin/zashboard/compare/v4.11.0...v4.12.0) (2026-12-02)
 
 
