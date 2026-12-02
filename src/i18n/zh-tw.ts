@@ -704,6 +704,14 @@ const zhTW: LANG_MESSAGE = {
   versionsDownload: '下載',
   versionsEmpty: '暫無版本',
   versionsNetwork: '無法取得版本列表',
+
+  settingsMenuVersions: '版本',
+  settingsDescriptionVersions: '切換面板建置版本，下載任意 release',
+  settingsSectionVersions: '面板版本',
+  versionsUpgrade: '升級',
+  versionsUpgrading: '升級中',
+  versionsUpgradeDone: '已發起升級，正在重新整理',
+  versionsUpgradeFailed: '升級失敗',
 }
 
 export default zhTW

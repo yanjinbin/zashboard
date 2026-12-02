@@ -720,6 +720,14 @@ const en = {
   versionsDownload: 'Download',
   versionsEmpty: 'No releases',
   versionsNetwork: 'Cannot load releases',
+
+  settingsMenuVersions: 'Versions',
+  settingsDescriptionVersions: 'Switch the dashboard build, download any release',
+  settingsSectionVersions: 'Dashboard version',
+  versionsUpgrade: 'Upgrade',
+  versionsUpgrading: 'Upgrading',
+  versionsUpgradeDone: 'Upgrade requested, reloading',
+  versionsUpgradeFailed: 'Upgrade failed',
 }
 
 export type LANG_MESSAGE = typeof en

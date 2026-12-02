@@ -723,6 +723,14 @@ const ru: LANG_MESSAGE = {
   versionsDownload: 'Скачать',
   versionsEmpty: 'Нет версий',
   versionsNetwork: 'Не удалось загрузить релизы',
+
+  settingsMenuVersions: 'Версии',
+  settingsDescriptionVersions: 'Сменить сборку панели и скачать любой релиз',
+  settingsSectionVersions: 'Версия панели',
+  versionsUpgrade: 'Обновить',
+  versionsUpgrading: 'Обновление',
+  versionsUpgradeDone: 'Обновление запущено, перезагрузка',
+  versionsUpgradeFailed: 'Не удалось обновить',
 }
 
 export default ru

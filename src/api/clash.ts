@@ -253,6 +253,10 @@ export const upgradeUIAPI = () => {
   return axios.post('/upgrade/ui')
 }
 
+export const setExternalUiUrlAPI = (url: string) => {
+  return axios.patch('/configs', { 'external-ui-url': url })
+}
+
 export const getStorageAPI = () => {
   return axios.get<Record<string, unknown>>(`/storage/zashboard`)
 }

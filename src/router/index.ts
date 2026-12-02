@@ -3,7 +3,6 @@ import { resolvePageTransition } from '@/helper/page-transition'
 import { getLabelFromBackend } from '@/helper/utils'
 import { i18n } from '@/i18n'
 import ShliiPage from '@/modules/shlii/ShliiPage.vue'
-import VersionsPage from '@/modules/versions/VersionsPage.vue'
 import VpsTaxiPage from '@/modules/vps-taxi/VpsTaxiPage.vue'
 import { language } from '@/store/settings'
 import { activeBackend } from '@/store/setup'
@@ -54,11 +53,6 @@ const childrenRouter = [
     path: 'vps-taxi',
     name: ROUTE_NAME.vpsTaxi,
     component: VpsTaxiPage,
-  },
-  {
-    path: 'versions',
-    name: ROUTE_NAME.versions,
-    component: VersionsPage,
   },
   {
     path: 'settings',

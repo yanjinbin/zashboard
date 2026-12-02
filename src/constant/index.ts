@@ -8,7 +8,6 @@ import {
   ServerStackIcon,
   Squares2X2Icon,
   SwatchIcon,
-  TagIcon,
 } from '@heroicons/vue/24/outline'
 
 export const IS_APPLE_DEVICE = /Mac|iPod|iPhone|iPad/.test(navigator.platform)
@@ -255,7 +254,6 @@ export enum ROUTE_NAME {
   rules = 'rules',
   shlii = 'shlii',
   vpsTaxi = 'vpsTaxi',
-  versions = 'versions',
   settings = 'settings',
   setup = 'setup',
 }
@@ -267,7 +265,6 @@ export const ROUTE_ICON_MAP = {
   [ROUTE_NAME.rules]: SwatchIcon,
   [ROUTE_NAME.shlii]: ServerStackIcon,
   [ROUTE_NAME.vpsTaxi]: CloudIcon,
-  [ROUTE_NAME.versions]: TagIcon,
   [ROUTE_NAME.logs]: DocumentTextIcon,
   [ROUTE_NAME.settings]: Cog6ToothIcon,
   [ROUTE_NAME.setup]: CubeTransparentIcon,
@@ -408,6 +405,7 @@ export enum SETTINGS_MENU_KEY {
   proxies = 'proxySettings',
   connections = 'connectionSettings',
   overview = 'overviewSettings',
+  versions = 'versionSettings',
 }
 
 export enum OVERVIEW_CARD {

@@ -704,6 +704,14 @@ const zh: LANG_MESSAGE = {
   versionsDownload: '下载',
   versionsEmpty: '暂无版本',
   versionsNetwork: '无法获取版本列表',
+
+  settingsMenuVersions: '版本',
+  settingsDescriptionVersions: '切换面板构建版本，下载任意 release',
+  settingsSectionVersions: '面板版本',
+  versionsUpgrade: '升级',
+  versionsUpgrading: '升级中',
+  versionsUpgradeDone: '已发起升级，正在刷新',
+  versionsUpgradeFailed: '升级失败',
 }
 
 export default zh

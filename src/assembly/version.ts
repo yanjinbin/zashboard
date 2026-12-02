@@ -1,3 +1,4 @@
+import { setExternalUiUrlAPI } from '@/api/clash'
 import DaeLogo from '@/assets/images/dae.jpg'
 import HonkLogo from '@/assets/images/honk.svg'
 import MetacubexLogo from '@/assets/images/metacubex.jpg'
@@ -69,6 +70,13 @@ export const upgradeCore = (channel: 'release' | 'alpha' | 'auto') =>
   driver().system.upgradeCore(channel)
 
 export const upgradeUI = () => driver().system.upgradeUI()
+
+export const upgradeUIWithVersion = async (tag: string): Promise<void> => {
+  const url = `https://github.com/yanjinbin/zashboard/releases/download/${tag}/dist-cdn-fonts.zip`
+
+  await setExternalUiUrlAPI(url)
+  await upgradeUI()
+}
 
 const probeBackendVersion = async (backend: Backend) => {
   const startAt = Date.now()

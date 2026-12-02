@@ -1,5 +1,5 @@
 import { ROUTE_ICON_MAP, ROUTE_NAME, SETTINGS_MENU_KEY } from '@/constant'
-import { HomeIcon, ServerIcon } from '@heroicons/vue/24/outline'
+import { HomeIcon, ServerIcon, TagIcon } from '@heroicons/vue/24/outline'
 import type { Component } from 'vue'
 
 export type SettingsCategoryItem = {
@@ -24,6 +24,7 @@ export const DEFAULT_SETTINGS_MENU_ORDER = [
   SETTINGS_MENU_KEY.overview,
   SETTINGS_MENU_KEY.proxies,
   SETTINGS_MENU_KEY.connections,
+  SETTINGS_MENU_KEY.versions,
 ]
 
 export const SETTINGS_MENU_LABELS: Record<SETTINGS_MENU_KEY, string> = {
@@ -32,6 +33,7 @@ export const SETTINGS_MENU_LABELS: Record<SETTINGS_MENU_KEY, string> = {
   [SETTINGS_MENU_KEY.proxies]: 'settingsMenuProxies',
   [SETTINGS_MENU_KEY.connections]: 'settingsMenuConnections',
   [SETTINGS_MENU_KEY.overview]: 'settingsMenuOverview',
+  [SETTINGS_MENU_KEY.versions]: 'settingsMenuVersions',
 }
 
 export const SETTINGS_CATEGORIES: SettingsCategory[] = [
@@ -438,6 +440,19 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         key: `${SETTINGS_MENU_KEY.connections}.sourceIPLabels`,
         label: 'sourceIPLabels',
         section: 'settingsSectionClientIdentity',
+      },
+    ],
+  },
+  {
+    key: SETTINGS_MENU_KEY.versions,
+    label: 'versions',
+    description: 'settingsDescriptionVersions',
+    icon: TagIcon,
+    items: [
+      {
+        key: `${SETTINGS_MENU_KEY.versions}.release`,
+        label: 'versions',
+        section: 'settingsSectionVersions',
       },
     ],
   },
