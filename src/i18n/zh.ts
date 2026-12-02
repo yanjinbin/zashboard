@@ -712,6 +712,7 @@ const zh: LANG_MESSAGE = {
   versionsUpgrading: '升级中',
   versionsUpgradeDone: '已发起升级，正在刷新',
   versionsUpgradeFailed: '升级失败',
+  versionsLatestAlready: '已是最新版本',
 }
 
 export default zh

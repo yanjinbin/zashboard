@@ -731,6 +731,7 @@ const ru: LANG_MESSAGE = {
   versionsUpgrading: 'Обновление',
   versionsUpgradeDone: 'Обновление запущено, перезагрузка',
   versionsUpgradeFailed: 'Не удалось обновить',
+  versionsLatestAlready: 'Уже последняя версия',
 }
 
 export default ru

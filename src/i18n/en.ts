@@ -728,6 +728,7 @@ const en = {
   versionsUpgrading: 'Upgrading',
   versionsUpgradeDone: 'Upgrade requested, reloading',
   versionsUpgradeFailed: 'Upgrade failed',
+  versionsLatestAlready: 'Already up to date',
 }
 
 export type LANG_MESSAGE = typeof en

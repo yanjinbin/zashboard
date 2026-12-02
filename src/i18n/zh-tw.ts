@@ -712,6 +712,7 @@ const zhTW: LANG_MESSAGE = {
   versionsUpgrading: '升級中',
   versionsUpgradeDone: '已發起升級，正在重新整理',
   versionsUpgradeFailed: '升級失敗',
+  versionsLatestAlready: '已是最新版本',
 }
 
 export default zhTW

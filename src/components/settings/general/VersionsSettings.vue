@@ -22,6 +22,12 @@
         :options="options"
         :disabled="loading || upgrading"
       />
+      <span
+        v-if="!loading && !options.length"
+        class="text-base-content/50 text-xs"
+      >
+        {{ $t('versionsLatestAlready') }}
+      </span>
       <button
         type="button"
         class="btn btn-primary btn-sm"
@@ -89,15 +95,42 @@ const noticeError = ref(false)
 
 const currentTag = computed(() => `v${zashboardVersion.value}`)
 
+const parseVersion = (tag: string) => {
+  const [major = 0, minor = 0, patch = 0] = tag
+    .replace(/^v/, '')
+    .split('.')
+    .map((part) => Number(part) || 0)
+
+  return [major, minor, patch] as const
+}
+
+const isNewer = (tag: string, base: string) => {
+  const [a1, a2, a3] = parseVersion(tag)
+  const [b1, b2, b3] = parseVersion(base)
+
+  if (a1 !== b1) return a1 > b1
+  if (a2 !== b2) return a2 > b2
+
+  return a3 > b3
+}
+
+// Upgrades only move forward: a downgrade could drop features added later,
+// including this version switcher itself.
+const newerReleases = computed(() =>
+  releases.value.filter(
+    (release) => !release.prerelease && isNewer(release.tag_name, currentTag.value),
+  ),
+)
+
 const options = computed(() =>
-  releases.value.map((release) => ({
+  newerReleases.value.map((release) => ({
     value: release.tag_name,
     label: `${release.tag_name}  ${dayjs(release.published_at).format('YYYY-MM-DD')}`,
   })),
 )
 
 const canUpgrade = computed(
-  () => Boolean(selectedTag.value) && selectedTag.value !== currentTag.value,
+  () => Boolean(selectedTag.value) && isNewer(selectedTag.value, currentTag.value),
 )
 
 const load = async () => {
@@ -115,9 +148,7 @@ const load = async () => {
     releases.value = body.filter((release) => !release.draft)
 
     if (!selectedTag.value) {
-      const latest = releases.value.find((release) => !release.prerelease)
-
-      selectedTag.value = latest?.tag_name ?? currentTag.value
+      selectedTag.value = newerReleases.value[0]?.tag_name ?? ''
     }
 
     error.value = false

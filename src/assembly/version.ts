@@ -72,7 +72,7 @@ export const upgradeCore = (channel: 'release' | 'alpha' | 'auto') =>
 export const upgradeUI = () => driver().system.upgradeUI()
 
 export const upgradeUIWithVersion = async (tag: string): Promise<void> => {
-  const url = `https://github.com/yanjinbin/zashboard/releases/download/${tag}/dist-cdn-fonts.zip`
+  const url = `https://ghfast.top/https://github.com/yanjinbin/zashboard/releases/download/${tag}/dist-cdn-fonts.zip`
 
   await setExternalUiUrlAPI(url)
   await upgradeUI()
