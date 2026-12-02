@@ -713,6 +713,11 @@ const zh: LANG_MESSAGE = {
   komariOnlineNodes: '在线',
   komariTrafficNow: '当前速率',
   komariTrafficTotal: '累计流量',
+  komariTrafficCycle: '本周期流量',
+  komariTrafficReset: '{time} 重置',
+  komariTrafficRemaining: '剩余 {value}',
+  komariIncoming: '进',
+  komariOutgoing: '出',
   komariNoData: '等待数据',
 }
 

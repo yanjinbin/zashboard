@@ -106,21 +106,61 @@
         </section>
 
         <section class="base-container flex flex-col justify-between gap-2 p-4 sm:col-span-2">
-          <div class="text-base-content/40 text-xs tracking-wider uppercase">
-            {{ $t('komariTrafficTotal') }}
+          <div class="flex items-center justify-between">
+            <div class="text-base-content/40 text-xs tracking-wider uppercase">
+              {{ hasCycleTraffic ? $t('komariTrafficCycle') : $t('komariTrafficTotal') }}
+            </div>
+            <div
+              v-if="hasCycleTraffic"
+              class="text-base-content/40 text-xs tabular-nums"
+            >
+              {{ cyclePercentage }}%
+            </div>
           </div>
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span class="text-3xl font-extralight tabular-nums">
-              {{ prettyBytesHelper(komariTotalTraffic.total) }}
-            </span>
-            <span class="text-base-content/30 ml-auto text-[11px] tabular-nums">
-              ↓ {{ prettyBytesHelper(komariTotalTraffic.down) }} · ↑
-              {{ prettyBytesHelper(komariTotalTraffic.up) }}
-            </span>
-          </div>
-          <div class="text-base-content/30 truncate text-[11px]">
-            {{ $t('komariUpdatedAt', { time: updatedTimeLabel }) }}
-          </div>
+
+          <template v-if="hasCycleTraffic">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="text-3xl font-extralight tabular-nums">
+                {{ prettyBytesHelper(vpsTaxiTotals.total) }}
+              </span>
+              <span class="text-base-content/40 text-sm">
+                / {{ prettyBytesHelper(vpsTaxiTotals.quota) }}
+              </span>
+              <span class="text-base-content/30 ml-auto text-[11px] tabular-nums">
+                {{ $t('komariTrafficRemaining', { value: prettyBytesHelper(cycleRemaining) }) }}
+              </span>
+            </div>
+            <progress
+              class="progress h-2 w-full"
+              :class="progressClass(cyclePercentage)"
+              :value="cyclePercentage"
+              max="100"
+            ></progress>
+            <div
+              class="text-base-content/30 flex flex-wrap items-center justify-between gap-1 text-[11px]"
+            >
+              <span>
+                ↓ {{ $t('komariIncoming') }} {{ prettyBytesHelper(vpsTaxiTotals.incoming) }} · ↑
+                {{ $t('komariOutgoing') }} {{ prettyBytesHelper(vpsTaxiTotals.outgoing) }}
+              </span>
+              <span>{{ $t('komariTrafficReset', { time: resetLabel }) }}</span>
+            </div>
+          </template>
+
+          <template v-else>
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="text-3xl font-extralight tabular-nums">
+                {{ prettyBytesHelper(komariTotalTraffic.total) }}
+              </span>
+              <span class="text-base-content/30 ml-auto text-[11px] tabular-nums">
+                ↓ {{ prettyBytesHelper(komariTotalTraffic.down) }} · ↑
+                {{ prettyBytesHelper(komariTotalTraffic.up) }}
+              </span>
+            </div>
+            <div class="text-base-content/30 truncate text-[11px]">
+              {{ $t('komariUpdatedAt', { time: updatedTimeLabel }) }}
+            </div>
+          </template>
         </section>
       </div>
 
@@ -222,11 +262,17 @@
                 >{{ $t('komariUptime') }} {{ prettyUptimeHelper(liveOf(node.uuid)!.uptime) }}</span
               >
               <span class="tabular-nums">
-                {{
-                  prettyBytesHelper(
-                    liveOf(node.uuid)!.network.totalDown + liveOf(node.uuid)!.network.totalUp,
-                  )
-                }}
+                <template v-if="cycleBandwidthOf(node)">
+                  {{ prettyBytesHelper(cycleBandwidthOf(node)!.total_bytes) }} /
+                  {{ prettyBytesHelper(cycleQuotaOf(node)) }}
+                </template>
+                <template v-else>
+                  {{
+                    prettyBytesHelper(
+                      liveOf(node.uuid)!.network.totalDown + liveOf(node.uuid)!.network.totalUp,
+                    )
+                  }}
+                </template>
               </span>
             </div>
           </template>
@@ -254,7 +300,7 @@
 import CtrlsBar from '@/components/common/CtrlsBar.vue'
 import { usePaddingForViews } from '@/composables/use-padding-for-views'
 import { prettyBytesHelper, prettySpeedHelper, prettyUptimeHelper } from '@/helper/utils'
-import type { KomariLive } from '@/modules/komari/api'
+import type { KomariLive, KomariNode } from '@/modules/komari/api'
 import {
   komariError,
   komariLoading,
@@ -270,6 +316,14 @@ import {
   stopKomari,
 } from '@/modules/komari/state'
 import { komariApiBase } from '@/modules/komari/store'
+import type { VpsTaxiBandwidth } from '@/modules/vps-taxi/api'
+import {
+  refreshVpsTaxi,
+  vpsTaxiBandwidthOf,
+  vpsTaxiInstances,
+  vpsTaxiPeriod,
+  vpsTaxiTotals,
+} from '@/modules/vps-taxi/state'
 import { ArrowPathIcon, Cog6ToothIcon, ExclamationTriangleIcon } from '@heroicons/vue/24/outline'
 import dayjs from 'dayjs'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -315,6 +369,64 @@ const saveConfig = () => {
   configOpen.value = false
 }
 
-onMounted(startKomari)
+// The VPS provider counts traffic per billing cycle, while the agent only
+// reports lifetime interface counters. Prefer the provider figures when the
+// vps-taxi endpoint is configured.
+const hasCycleTraffic = computed(() => vpsTaxiTotals.value.quota > 0)
+
+const cyclePercentage = computed(() => {
+  if (!hasCycleTraffic.value) return 0
+
+  return Number(((vpsTaxiTotals.value.total / vpsTaxiTotals.value.quota) * 100).toFixed(1))
+})
+
+const cycleRemaining = computed(() =>
+  Math.max(0, vpsTaxiTotals.value.quota - vpsTaxiTotals.value.total),
+)
+
+const formatInZone = (iso: string, timeZone: string) => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: timeZone || 'UTC',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date(iso))
+
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? ''
+
+  return `${value('month')}-${value('day')} ${value('hour')}:${value('minute')}`
+}
+
+const resetLabel = computed(() => {
+  const period = vpsTaxiPeriod.value
+
+  return period ? formatInZone(period.period_end, period.timezone) : '-'
+})
+
+const cycleBandwidthOf = (node: KomariNode): VpsTaxiBandwidth | null => {
+  const instances = vpsTaxiInstances.value
+
+  const matched =
+    instances.find((instance) => instance.label.toLowerCase() === node.name.toLowerCase()) ??
+    (instances.length === 1 ? instances[0] : null)
+
+  return matched ? vpsTaxiBandwidthOf(matched.id) : null
+}
+
+const cycleQuotaOf = (node: KomariNode) => {
+  const bandwidth = cycleBandwidthOf(node)
+
+  if (!bandwidth) return 0
+
+  return bandwidth.quota_bytes + bandwidth.quota_purchased_bytes
+}
+
+onMounted(() => {
+  startKomari()
+  void refreshVpsTaxi()
+})
 onBeforeUnmount(stopKomari)
 </script>

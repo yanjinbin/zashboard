@@ -713,6 +713,11 @@ const zhTW: LANG_MESSAGE = {
   komariOnlineNodes: '線上',
   komariTrafficNow: '目前速率',
   komariTrafficTotal: '累計流量',
+  komariTrafficCycle: '本週期流量',
+  komariTrafficReset: '{time} 重置',
+  komariTrafficRemaining: '剩餘 {value}',
+  komariIncoming: '進',
+  komariOutgoing: '出',
   komariNoData: '等待資料',
 }
 

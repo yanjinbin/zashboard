@@ -731,6 +731,11 @@ const ru: LANG_MESSAGE = {
   komariOnlineNodes: 'онлайн',
   komariTrafficNow: 'Текущая скорость',
   komariTrafficTotal: 'Всего трафика',
+  komariTrafficCycle: 'Текущий период',
+  komariTrafficReset: 'Сброс {time}',
+  komariTrafficRemaining: 'Осталось {value}',
+  komariIncoming: 'вход',
+  komariOutgoing: 'исход',
   komariNoData: 'Ожидание данных',
 }
 

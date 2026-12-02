@@ -728,6 +728,11 @@ const en = {
   komariOnlineNodes: 'online',
   komariTrafficNow: 'Current rate',
   komariTrafficTotal: 'Total traffic',
+  komariTrafficCycle: 'This cycle',
+  komariTrafficReset: 'Resets {time}',
+  komariTrafficRemaining: 'Left {value}',
+  komariIncoming: 'in',
+  komariOutgoing: 'out',
   komariNoData: 'Waiting for data',
 }
 
