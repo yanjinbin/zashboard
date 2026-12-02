@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.15.0](https://github.com/yanjinbin/zashboard/compare/v4.14.1...v4.15.0) (2026-12-02)
+
+
+### Features
+
+* **settings:** add one-click clean and restart ([8f49188](https://github.com/yanjinbin/zashboard/commit/8f4918886a9ecf7bd7029a42a271c12a89ab7318))
+
 ## [4.14.1](https://github.com/yanjinbin/zashboard/compare/v4.14.0...v4.14.1) (2026-12-02)
 
 
