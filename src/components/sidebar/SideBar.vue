@@ -8,7 +8,7 @@
     <div :class="twMerge('flex h-full flex-col gap-2', isSidebarCollapsed ? 'w-18 px-0' : 'w-60')">
       <NavMenu
         ref="navMenuRef"
-        class="flex-1"
+        class="shrink-0"
         :items="navItems"
         :active-key="activeRouteName"
         :collapsed="isSidebarCollapsed"
@@ -28,7 +28,7 @@
       </button>
       <div
         v-if="!isSidebarCollapsed && noticeVisible"
-        class="sidebar-notice flex h-[7rem] flex-col rounded-lg px-2 py-1"
+        class="sidebar-notice flex min-h-0 flex-1 flex-col rounded-lg px-2 py-1"
       >
         <div class="sidebar-notice-viewport min-h-0 flex-1 overflow-hidden">
           <div class="sidebar-notice-track text-base leading-6 font-bold">
