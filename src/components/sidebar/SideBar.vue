@@ -15,11 +15,13 @@
       />
       <div
         v-if="!isSidebarCollapsed"
-        class="sidebar-notice overflow-hidden rounded-lg px-2 py-1.5"
+        class="sidebar-notice h-[3.5rem] overflow-hidden rounded-lg px-2 py-1"
       >
         <div class="sidebar-notice-track text-base font-bold tracking-wide whitespace-nowrap">
-          <span class="pr-8">💡 建议白天、非晚高峰使用</span>
-          <span class="pr-8">💡 建议白天、非晚高峰使用</span>
+          <span>💡 建议白天、非晚高峰使用</span>
+          <span>💡 建议白天、非晚高峰使用</span>
+          <span>💡 建议白天、非晚高峰使用</span>
+          <span>💡 建议白天、非晚高峰使用</span>
         </div>
       </div>
       <template v-if="isSidebarCollapsed">
@@ -86,18 +88,20 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 }
 
 .sidebar-notice-track {
-  display: inline-flex;
-  animation: sidebar-notice-marquee 10s linear infinite;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  animation: sidebar-notice-marquee 9s linear infinite;
   will-change: transform;
 }
 
 @keyframes sidebar-notice-marquee {
   from {
-    transform: translateX(0);
+    transform: translateY(0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translateY(-50%);
   }
 }
 
