@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.18.0](https://github.com/yanjinbin/zashboard/compare/v4.17.3...v4.18.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** add quick clean-and-reload button ([b5a5ce7](https://github.com/yanjinbin/zashboard/commit/b5a5ce7814828ac2e0aa4f5aa8050583c29810e3))
+
 ## [4.17.3](https://github.com/yanjinbin/zashboard/compare/v4.17.2...v4.17.3) (2026-12-03)
 
 
