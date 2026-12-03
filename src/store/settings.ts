@@ -229,7 +229,7 @@ export const showDownloadSpeed = useStorage('config/show-download-speed', true)
 export const showUploadSpeed = useStorage('config/show-upload-speed', true)
 export const numberOfChartsInSidebar = useStorage<0 | 1 | 2 | 3>(
   'config/number-of-charts-in-sidebar',
-  1,
+  0,
 )
 const defaultOverviewCardOrder: { card: OVERVIEW_CARD; visible: boolean }[] = [
   {
