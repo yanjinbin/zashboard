@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.17.3](https://github.com/yanjinbin/zashboard/compare/v4.17.2...v4.17.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** name the CMIN2 line consistently ([dcda869](https://github.com/yanjinbin/zashboard/commit/dcda86934f6f9e17f8844b0a069d10387479cdb9))
+
 ## [4.17.2](https://github.com/yanjinbin/zashboard/compare/v4.17.1...v4.17.2) (2026-12-03)
 
 
