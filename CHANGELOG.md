@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.20.1](https://github.com/yanjinbin/zashboard/compare/v4.20.0...v4.20.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **settings:** default to download speed only ([7c3e15b](https://github.com/yanjinbin/zashboard/commit/7c3e15b9a987f1bbddef121ec10053e8492284cb))
+
 ## [4.20.0](https://github.com/yanjinbin/zashboard/compare/v4.19.0...v4.20.0) (2026-12-03)
 
 
