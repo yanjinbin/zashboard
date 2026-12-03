@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.24.0](https://github.com/yanjinbin/zashboard/compare/v4.23.0...v4.24.0) (2026-12-03)
+
+
+### Features
+
+* **proxies:** show order numbers on proxy cards ([baedb8a](https://github.com/yanjinbin/zashboard/commit/baedb8a422ec4c94df19cc764ca235dc6a7adf4e))
+
 ## [4.23.0](https://github.com/yanjinbin/zashboard/compare/v4.22.0...v4.23.0) (2026-12-03)
 
 
