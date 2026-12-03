@@ -29,7 +29,7 @@
               油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
               >建议白天、非晚高峰使用，晚高峰优先
-              <span class="accent">cmin2专线、三网优化</span>
+              <span class="accent">移动专线CMIN2、三网优化</span>
             </p>
             <p class="pb-3">
               电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
@@ -41,7 +41,7 @@
               油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
               >建议白天、非晚高峰使用，晚高峰优先
-              <span class="accent">cmin2专线、三网优化</span>
+              <span class="accent">移动专线CMIN2、三网优化</span>
             </p>
           </div>
         </div>
