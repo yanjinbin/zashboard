@@ -2,6 +2,18 @@
 
 # Changelog
 
+## [4.17.0](https://github.com/yanjinbin/zashboard/compare/v4.16.3...v4.17.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** highlight relay name and add dismiss buttons ([9aa668e](https://github.com/yanjinbin/zashboard/commit/9aa668edd415c2747fe38d558318688574bc7112))
+
+
+### Bug Fixes
+
+* **sidebar:** use the plain AI backup line name ([7d17a4c](https://github.com/yanjinbin/zashboard/commit/7d17a4c0d59829aa8660b97fcb1606fea4238253))
+
 ## [4.16.3](https://github.com/yanjinbin/zashboard/compare/v4.16.2...v4.16.3) (2026-12-03)
 
 
