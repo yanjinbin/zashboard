@@ -224,12 +224,12 @@ export const showStatisticsWhenSidebarCollapsed = useStorage(
   'config/show-statistics-when-sidebar-collapsed',
   true,
 )
-export const showSidebarStatistics = useStorage('config/show-sidebar-statistics', true)
+export const showSidebarStatistics = useStorage('config/show-sidebar-statistics', false)
 export const showDownloadSpeed = useStorage('config/show-download-speed', true)
-export const showUploadSpeed = useStorage('config/show-upload-speed', false)
+export const showUploadSpeed = useStorage('config/show-upload-speed', true)
 export const numberOfChartsInSidebar = useStorage<0 | 1 | 2 | 3>(
   'config/number-of-charts-in-sidebar',
-  0,
+  1,
 )
 const defaultOverviewCardOrder: { card: OVERVIEW_CARD; visible: boolean }[] = [
   {
