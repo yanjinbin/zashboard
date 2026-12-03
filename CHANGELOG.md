@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.21.0](https://github.com/yanjinbin/zashboard/compare/v4.20.3...v4.21.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** keep speed rows visible without the stats block ([7b3980f](https://github.com/yanjinbin/zashboard/commit/7b3980f31810c06e96505a5009df07c0ea810a82))
+
 ## [4.20.3](https://github.com/yanjinbin/zashboard/compare/v4.20.2...v4.20.3) (2026-12-03)
 
 
