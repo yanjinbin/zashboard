@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.23.0](https://github.com/yanjinbin/zashboard/compare/v4.22.0...v4.23.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** add numbered IPv6 hint to the notice ([58aa05e](https://github.com/yanjinbin/zashboard/commit/58aa05e366a5546b70c31eebf6b24aa0cc8a27ef))
+
 ## [4.22.0](https://github.com/yanjinbin/zashboard/compare/v4.21.0...v4.22.0) (2026-12-03)
 
 
