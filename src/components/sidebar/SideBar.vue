@@ -92,8 +92,10 @@
         />
       </template>
       <template v-else>
-        <OverviewCarousel />
-        <CommonSidebar class="base-container" />
+        <div class="mt-auto flex flex-col gap-2">
+          <OverviewCarousel />
+          <CommonSidebar class="base-container" />
+        </div>
       </template>
     </div>
   </div>
