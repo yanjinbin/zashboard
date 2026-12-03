@@ -132,13 +132,14 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 <style scoped>
 .sidebar-notice {
   background: color-mix(in oklab, var(--color-warning) 14%, transparent);
-  color: var(--color-warning);
+  color: var(--color-base-content);
 }
 
 .relay-name {
-  color: #e11d48;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #2563eb;
+  font-family: ui-rounded, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   font-weight: 900;
+  letter-spacing: 0.02em;
 }
 
 .sidebar-notice-track {
