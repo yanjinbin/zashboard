@@ -337,7 +337,6 @@ const zh: LANG_MESSAGE = {
   deleteUploadedSettingsConfirm: '确定要删除核心中已上传的设置吗？此操作不可撤销。',
   upgradeSuccess: '升级成功',
   numberOfChartsInSidebar: '侧边栏图表数量',
-  showSidebarStatistics: '显示侧边栏统计',
   showDownloadSpeed: '显示下载速度',
   showUploadSpeed: '显示上传速度',
 

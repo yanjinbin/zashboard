@@ -12,6 +12,14 @@
             type="checkbox"
           />
         </SettingItem>
+        <SettingItem :setting-key="k.showOverviewStatistics">
+          <div class="setting-item-label">{{ $t('showOverviewStatistics') }}</div>
+          <input
+            v-model="showOverviewStatistics"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
       </div>
     </template>
 
@@ -105,11 +113,13 @@ import SelectInput from '@/components/common/SelectInput.vue'
 import SettingItem from '@/components/settings/SettingItem.vue'
 import { useIsSettingVisible } from '@/composables/use-setting-visibility'
 import { OVERVIEW_ITEM_KEYS } from '@/config/settings-items'
+import { OVERVIEW_CARD } from '@/constant'
 import { isMiddleScreen } from '@/helper/utils'
 import {
   autoConnectionCheck,
   autoIPCheck,
   numberOfChartsInSidebar,
+  overviewCardOrder,
   showDownloadSpeed,
   showSidebarStatistics,
   showStatisticsWhenSidebarCollapsed,
@@ -121,13 +131,25 @@ import OverviewCard from './OverviewCard.vue'
 
 const k = OVERVIEW_ITEM_KEYS
 const isVisibleSplitOverview = useIsSettingVisible(k.splitOverviewPage)
+const isVisibleOverviewStatistics = useIsSettingVisible(k.showOverviewStatistics)
 const isVisibleIPCheck = useIsSettingVisible(k.autoIPCheckWhenStart)
 const isVisibleConnectionCheck = useIsSettingVisible(k.autoConnectionCheckWhenStart)
 const isVisibleSidebarStatistics = useIsSettingVisible(k.showStatisticsWhenSidebarCollapsed)
 const isVisibleSidebarCharts = useIsSettingVisible(k.numberOfChartsInSidebar)
 
+const showOverviewStatistics = computed({
+  get: () =>
+    overviewCardOrder.value.find((card) => card.card === OVERVIEW_CARD.ChartsCard)?.visible ?? true,
+  set: (visible: boolean) => {
+    overviewCardOrder.value = overviewCardOrder.value.map((card) =>
+      card.card === OVERVIEW_CARD.ChartsCard ? { ...card, visible } : card,
+    )
+  },
+})
+
 const hasVisibleCardsLayout = computed(
-  () => isVisibleSplitOverview.value || !splitOverviewPage.value,
+  () =>
+    isVisibleSplitOverview.value || isVisibleOverviewStatistics.value || !splitOverviewPage.value,
 )
 const hasVisibleStartupChecks = computed(
   () => isVisibleIPCheck.value || isVisibleConnectionCheck.value,

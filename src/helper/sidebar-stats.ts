@@ -76,7 +76,12 @@ export const sidebarStatItems = computed<SidebarStatItem[]>(() => {
       value: mem.value,
       unit: mem.unit,
     },
-  ]
+  ].filter((item) => {
+    if (item.key === 'download') return showDownloadSpeed.value
+    if (item.key === 'upload') return showUploadSpeed.value
+
+    return true
+  })
 })
 
 export const sidebarStatGrid = computed<SidebarStatGridItem[]>(() => {

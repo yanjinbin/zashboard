@@ -348,7 +348,6 @@ const en = {
     'Are you sure you want to delete the uploaded settings from the core? This action cannot be undone.',
   upgradeSuccess: 'Upgrade successful',
   numberOfChartsInSidebar: 'Number of charts in the sidebar',
-  showSidebarStatistics: 'Show sidebar statistics',
   showDownloadSpeed: 'Show download speed',
   showUploadSpeed: 'Show upload speed',
 

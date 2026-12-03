@@ -337,7 +337,6 @@ const zhTW: LANG_MESSAGE = {
   deleteUploadedSettingsConfirm: '確定要刪除核心中已上傳的設定嗎？此操作無法復原。',
   upgradeSuccess: '升級成功',
   numberOfChartsInSidebar: '側邊欄圖表數量',
-  showSidebarStatistics: '顯示側邊欄統計',
   showDownloadSpeed: '顯示下載速度',
   showUploadSpeed: '顯示上傳速度',
 
