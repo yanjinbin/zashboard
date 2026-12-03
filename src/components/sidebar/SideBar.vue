@@ -15,13 +15,19 @@
       />
       <div
         v-if="!isSidebarCollapsed"
-        class="sidebar-notice h-[3.5rem] overflow-hidden rounded-lg px-2 py-1"
+        class="sidebar-notice h-[5.5rem] overflow-hidden rounded-lg px-2 py-1"
       >
-        <div class="sidebar-notice-track text-base font-bold tracking-wide whitespace-nowrap">
-          <span>💡 建议白天、非晚高峰使用</span>
-          <span>💡 建议白天、非晚高峰使用</span>
-          <span>💡 建议白天、非晚高峰使用</span>
-          <span>💡 建议白天、非晚高峰使用</span>
+        <div class="sidebar-notice-track text-base leading-6 font-bold">
+          <p class="pb-3">
+            电信 / 联通宽带用户：晚高峰 AI
+            专用节点不稳定或频繁掉线时，可切换到「AI晚高峰备用组（赔钱机场）」。落地节点与出口 IP
+            不变，仅增加三网优化中继作为 relay，链路更稳定。
+          </p>
+          <p class="pb-3">
+            电信 / 联通宽带用户：晚高峰 AI
+            专用节点不稳定或频繁掉线时，可切换到「AI晚高峰备用组（赔钱机场）」。落地节点与出口 IP
+            不变，仅增加三网优化中继作为 relay，链路更稳定。
+          </p>
         </div>
       </div>
       <template v-if="isSidebarCollapsed">
@@ -90,8 +96,7 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 .sidebar-notice-track {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  animation: sidebar-notice-marquee 9s linear infinite;
+  animation: sidebar-notice-marquee 18s linear infinite;
   will-change: transform;
 }
 
