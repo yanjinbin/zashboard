@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.16.1](https://github.com/yanjinbin/zashboard/compare/v4.16.0...v4.16.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** rotate the notice as multiple lines ([38c4396](https://github.com/yanjinbin/zashboard/commit/38c4396330bc7ef454ff8c8c7b1ded3b01b18bc1))
+
 ## [4.16.0](https://github.com/yanjinbin/zashboard/compare/v4.15.1...v4.16.0) (2026-12-03)
 
 
