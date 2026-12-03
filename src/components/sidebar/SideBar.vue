@@ -13,6 +13,19 @@
         :active-key="activeRouteName"
         :collapsed="isSidebarCollapsed"
       />
+      <button
+        v-if="!isSidebarCollapsed"
+        type="button"
+        class="sidebar-quick-clean flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
+        :disabled="quickCleaning"
+        @click="runQuickClean"
+      >
+        <BoltIcon
+          class="h-4 w-4"
+          :class="{ 'animate-pulse': quickCleaning }"
+        />
+        一键清理并平滑重载
+      </button>
       <div
         v-if="!isSidebarCollapsed && noticeVisible"
         class="sidebar-notice flex h-[7rem] flex-col rounded-lg px-2 py-1"
@@ -81,6 +94,10 @@
 
 <script setup lang="ts">
 import NavMenu, { type NavMenuItem } from '@/components/common/NavMenu.vue'
+import { flushDNSCache, flushFakeIP, reloadConfigs } from '@/assembly/config'
+import { notifyActionPending, showNotification } from '@/helper/notification'
+import { notifyRequestError } from '@/helper/request-error'
+import { BoltIcon } from '@heroicons/vue/24/outline'
 import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
 import { ROUTE_ICON_MAP } from '@/constant'
 import { renderRoutes } from '@/helper'
@@ -116,6 +133,23 @@ const dismissForever = () => {
   noticeDismissed.value = 'forever'
 }
 
+const quickCleaning = ref(false)
+const runQuickClean = async () => {
+  if (quickCleaning.value) return
+  quickCleaning.value = true
+  const key = notifyActionPending('oneClickClean')
+  try {
+    await flushDNSCache()
+    await flushFakeIP()
+    await reloadConfigs()
+    showNotification({ key, content: 'oneClickCleanSuccess', type: 'alert-success' })
+  } catch (e) {
+    notifyRequestError(e, key)
+  } finally {
+    quickCleaning.value = false
+  }
+}
+
 const activeRouteName = computed(() => (typeof route.name === 'string' ? route.name : undefined))
 const navItems = computed<NavMenuItem[]>(() =>
   renderRoutes.value.map((r) => ({
@@ -134,6 +168,22 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 </script>
 
 <style scoped>
+.sidebar-quick-clean {
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.sidebar-quick-clean:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-primary) 22%, transparent);
+}
+
+.sidebar-quick-clean:disabled {
+  opacity: 0.6;
+}
+
 .sidebar-notice {
   background: color-mix(in oklab, var(--color-warning) 14%, transparent);
   color: var(--color-base-content);
