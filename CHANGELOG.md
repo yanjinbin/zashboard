@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [4.20.0](https://github.com/yanjinbin/zashboard/compare/v4.19.0...v4.20.0) (2026-12-03)
+
+
+### Features
+
+* **settings:** make speed toggles exclusive ([6937540](https://github.com/yanjinbin/zashboard/commit/693754080649fd4361924c47f352570b87e243b9))
+* **settings:** toggle the overview statistics card ([8f04d10](https://github.com/yanjinbin/zashboard/commit/8f04d10b04ded213a5647874179190afe1739135))
+
 ## [4.19.0](https://github.com/yanjinbin/zashboard/compare/v4.18.0...v4.19.0) (2026-12-03)
 
 
