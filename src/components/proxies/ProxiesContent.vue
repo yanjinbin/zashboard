@@ -68,9 +68,7 @@ const bottomSpacer = computed(() => {
 })
 
 const rowNodes = (rowIndex: number) =>
-  props.renderProxies
-    .slice(rowIndex * columns.value, (rowIndex + 1) * columns.value)
-    .map((name, index) => ({ name, order: rowIndex * columns.value + index + 1 }))
+  props.renderProxies.slice(rowIndex * columns.value, (rowIndex + 1) * columns.value)
 
 const measuredRows = new WeakSet<Element>()
 const measureRow = (el: Element | null) => {
@@ -260,13 +258,12 @@ onBeforeUnmount(cancelCorrect)
         :style="{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }"
       >
         <ProxyNodeCard
-          v-for="item in rowNodes(row.index)"
-          :key="item.name"
-          :name="item.name"
-          :order="item.order"
+          v-for="node in rowNodes(row.index)"
+          :key="node"
+          :name="node"
           :group-name="name"
-          :active="item.name === now"
-          @click.stop="name && handlerProxySelect(name, item.name)"
+          :active="node === now"
+          @click.stop="name && handlerProxySelect(name, node)"
         />
       </div>
       <div :style="{ height: `${bottomSpacer}px` }" />

@@ -8,11 +8,6 @@
       :class="truncateProxyName && 'truncate'"
       @mouseenter="checkTruncation"
     >
-      <span
-        v-if="order"
-        class="text-base-content/40 mr-1 text-xs tabular-nums"
-        >{{ order }}.</span
-      >
       <ProxyIcon
         v-if="node?.icon"
         class="-mt-[2px] shrink-0 align-middle"
@@ -69,7 +64,6 @@ const props = defineProps<{
   name: string
   active?: boolean
   groupName?: string
-  order?: number
 }>()
 
 const node = computed(() => proxyMap.value[props.name])
