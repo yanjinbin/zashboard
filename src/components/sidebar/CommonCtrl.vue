@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2 p-2 text-sm">
-    <SidebarStatistics />
+    <SidebarStatistics v-if="showSidebarStatistics" />
     <BackendSwitch />
     <div class="flex items-center gap-2">
       <SidebarButtons />
@@ -13,5 +13,6 @@
 import BackendVersion from '../common/BackendVersion.vue'
 import BackendSwitch from '../settings/backend/BackendSwitch.vue'
 import SidebarButtons from './SidebarButtons.vue'
+import { showSidebarStatistics } from '@/store/settings'
 import SidebarStatistics from './SidebarStatistics.vue'
 </script>

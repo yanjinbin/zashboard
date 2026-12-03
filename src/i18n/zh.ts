@@ -247,6 +247,8 @@ const zh: LANG_MESSAGE = {
   sniffHost: '嗅探主机',
   ipScreenshotTip: '截图时请确保隐藏IP',
   showStatisticsWhenSidebarCollapsed: '侧边栏折叠时显示统计',
+  showOverviewStatistics: '显示概览统计',
+  showSidebarStatistics: '显示侧边栏统计',
   totalConnections: '连接统计',
   totalConnectionsTip: '只能统计面板打开期间的连接。\n记录开始时间：{statsStartTime}',
   manual: '手动',
@@ -335,6 +337,10 @@ const zh: LANG_MESSAGE = {
   deleteUploadedSettingsConfirm: '确定要删除核心中已上传的设置吗？此操作不可撤销。',
   upgradeSuccess: '升级成功',
   numberOfChartsInSidebar: '侧边栏图表数量',
+  showSidebarStatistics: '显示侧边栏统计',
+  showDownloadSpeed: '显示下载速度',
+  showUploadSpeed: '显示上传速度',
+
   flushSmartWeights: '清空Smart权重',
   IPInfoAPI: 'IP信息API',
   IPInfoAPITip:

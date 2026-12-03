@@ -252,6 +252,8 @@ const ru: LANG_MESSAGE = {
   sniffHost: 'Захватывать хост',
   ipScreenshotTip: 'Пожалуйста, убедитесь, что реальный IP скрыт при создании скриншотов.',
   showStatisticsWhenSidebarCollapsed: 'Показать статистику при сворачивании панели',
+  showOverviewStatistics: 'Показывать статистику обзора',
+  showSidebarStatistics: 'Показывать статистику на боковой панели',
   totalConnections: 'Статистика соединений',
   totalConnectionsTip:
     'Учитываются только соединения, открытые во время работы панели. \nВремя начала записи: {statsStartTime}',
@@ -349,6 +351,10 @@ const ru: LANG_MESSAGE = {
     'Вы уверены, что хотите удалить отправленные в ядро настройки? Это действие нельзя отменить.',
   upgradeSuccess: 'Обновление до новой версии выполнено успешно',
   numberOfChartsInSidebar: 'Количество графиков в боковой панели',
+  showSidebarStatistics: 'Показывать статистику в боковой панели',
+  showDownloadSpeed: 'Показывать скорость загрузки',
+  showUploadSpeed: 'Показывать скорость отдачи',
+
   flushSmartWeights: 'Очистить Smart веса',
   IPInfoAPI: 'API информации о IP',
   IPInfoAPITip:

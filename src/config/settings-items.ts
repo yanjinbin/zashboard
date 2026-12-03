@@ -297,6 +297,11 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         section: 'settingsSectionCardsLayout',
       },
       {
+        key: `${SETTINGS_MENU_KEY.overview}.showOverviewStatistics`,
+        label: 'showOverviewStatistics',
+        section: 'settingsSectionCardsLayout',
+      },
+      {
         key: `${SETTINGS_MENU_KEY.overview}.autoIPCheckWhenStart`,
         label: 'autoIPCheckWhenStart',
         section: 'settingsSectionStartupChecks',
@@ -305,6 +310,21 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         key: `${SETTINGS_MENU_KEY.overview}.autoConnectionCheckWhenStart`,
         label: 'autoConnectionCheckWhenStart',
         section: 'settingsSectionStartupChecks',
+      },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.showSidebarStatistics`,
+        label: 'showSidebarStatistics',
+        section: 'settingsSectionDesktopSidebar',
+      },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.showDownloadSpeed`,
+        label: 'showDownloadSpeed',
+        section: 'settingsSectionDesktopSidebar',
+      },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.showUploadSpeed`,
+        label: 'showUploadSpeed',
+        section: 'settingsSectionDesktopSidebar',
       },
       {
         key: `${SETTINGS_MENU_KEY.overview}.showStatisticsWhenSidebarCollapsed`,

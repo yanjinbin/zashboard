@@ -41,6 +41,39 @@
       <div class="settings-section-label">{{ $t('settingsSectionDesktopSidebar') }}</div>
       <div class="settings-grid">
         <SettingItem
+          :setting-key="k.showSidebarStatistics"
+          :when="!isMiddleScreen"
+        >
+          <div class="setting-item-label">{{ $t('showSidebarStatistics') }}</div>
+          <input
+            v-model="showSidebarStatistics"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
+        <SettingItem
+          :setting-key="k.showDownloadSpeed"
+          :when="!isMiddleScreen"
+        >
+          <div class="setting-item-label">{{ $t('showDownloadSpeed') }}</div>
+          <input
+            v-model="showDownloadSpeed"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
+        <SettingItem
+          :setting-key="k.showUploadSpeed"
+          :when="!isMiddleScreen"
+        >
+          <div class="setting-item-label">{{ $t('showUploadSpeed') }}</div>
+          <input
+            v-model="showUploadSpeed"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
+        <SettingItem
           :setting-key="k.showStatisticsWhenSidebarCollapsed"
           :when="!isMiddleScreen"
         >
@@ -77,7 +110,10 @@ import {
   autoConnectionCheck,
   autoIPCheck,
   numberOfChartsInSidebar,
+  showDownloadSpeed,
+  showSidebarStatistics,
   showStatisticsWhenSidebarCollapsed,
+  showUploadSpeed,
   splitOverviewPage,
 } from '@/store/settings'
 import { computed } from 'vue'

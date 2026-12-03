@@ -247,6 +247,8 @@ const zhTW: LANG_MESSAGE = {
   sniffHost: '嗅探主機',
   ipScreenshotTip: '截圖時請確保隱藏IP',
   showStatisticsWhenSidebarCollapsed: '側邊欄摺疊時顯示統計',
+  showOverviewStatistics: '顯示概覽統計',
+  showSidebarStatistics: '顯示側邊欄統計',
   totalConnections: '連接統計',
   totalConnectionsTip: '只能統計面板開啟期間的連接。\n記錄開始時間：{statsStartTime}',
   manual: '手動',
@@ -335,6 +337,10 @@ const zhTW: LANG_MESSAGE = {
   deleteUploadedSettingsConfirm: '確定要刪除核心中已上傳的設定嗎？此操作無法復原。',
   upgradeSuccess: '升級成功',
   numberOfChartsInSidebar: '側邊欄圖表數量',
+  showSidebarStatistics: '顯示側邊欄統計',
+  showDownloadSpeed: '顯示下載速度',
+  showUploadSpeed: '顯示上傳速度',
+
   flushSmartWeights: '清空Smart權重',
   IPInfoAPI: 'IP資訊API',
   IPInfoAPITip:

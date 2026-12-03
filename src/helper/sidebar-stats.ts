@@ -1,6 +1,7 @@
 import { activeConnections, downloadTotal, uploadTotal } from '@/assembly/connections'
 import { downloadSpeed, memory, uploadSpeed } from '@/assembly/overview'
 import { prettyBytesHelper, prettySpeedHelper } from '@/helper/utils'
+import { showDownloadSpeed, showUploadSpeed } from '@/store/settings'
 import {
   ArrowDownIcon,
   ArrowsRightLeftIcon,
@@ -121,7 +122,12 @@ export const sidebarStatGrid = computed<SidebarStatGridItem[]>(() => {
       value: upload.value,
       unit: `${upload.unit}/s`,
     },
-  ]
+  ].filter((item) => {
+    if (item.key === 'dlSpeed') return showDownloadSpeed.value
+    if (item.key === 'ulSpeed') return showUploadSpeed.value
+
+    return true
+  })
 })
 
 export const statTipOf = (item: SidebarStatItem, t: (key: string) => string) =>

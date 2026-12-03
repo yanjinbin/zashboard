@@ -81,7 +81,8 @@ interface GithubRelease {
   draft: boolean
 }
 
-const RELEASES_URL = 'https://api.github.com/repos/yanjinbin/zashboard/releases?per_page=30'
+const RELEASES_URL =
+  'https://gh-proxy.com/https://api.github.com/repos/yanjinbin/zashboard/releases?per_page=30'
 
 const { t } = useI18n()
 

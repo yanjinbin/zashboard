@@ -76,7 +76,7 @@
         </div>
       </div>
       <template v-if="isSidebarCollapsed">
-        <VerticalInfos v-if="showStatisticsWhenSidebarCollapsed">
+        <VerticalInfos v-if="showStatisticsWhenSidebarCollapsed && showSidebarStatistics">
           <SidebarButtons vertical />
         </VerticalInfos>
         <SidebarButtons
@@ -102,7 +102,11 @@ import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
 import { ROUTE_ICON_MAP } from '@/constant'
 import { renderRoutes } from '@/helper'
 import { useStorage } from '@/composables/use-storage'
-import { isSidebarCollapsed, showStatisticsWhenSidebarCollapsed } from '@/store/settings'
+import {
+  isSidebarCollapsed,
+  showSidebarStatistics,
+  showStatisticsWhenSidebarCollapsed,
+} from '@/store/settings'
 import dayjs from 'dayjs'
 import { twMerge } from 'tailwind-merge'
 import { computed, ref } from 'vue'
