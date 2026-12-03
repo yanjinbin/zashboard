@@ -28,7 +28,7 @@
             <p class="pb-3">
               油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
-              >建议次日白天、非晚高峰使用，晚高峰优先
+              >建议白天、非晚高峰使用，晚高峰优先
               <span class="accent">cmin2专线、三网优化</span>
             </p>
             <p class="pb-3">
@@ -40,7 +40,7 @@
             <p class="pb-3">
               油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
-              >建议次日白天、非晚高峰使用，晚高峰优先
+              >建议白天、非晚高峰使用，晚高峰优先
               <span class="accent">cmin2专线、三网优化</span>
             </p>
           </div>
