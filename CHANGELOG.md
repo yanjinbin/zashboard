@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.26.0](https://github.com/yanjinbin/zashboard/compare/v4.25.0...v4.26.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** fill the free sidebar area with the notice ([d170f9e](https://github.com/yanjinbin/zashboard/commit/d170f9e86293c3be3f66c8b6069d1d7a86683e36))
+
 ## [4.25.0](https://github.com/yanjinbin/zashboard/compare/v4.24.0...v4.25.0) (2026-12-03)
 
 
