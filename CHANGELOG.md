@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.17.2](https://github.com/yanjinbin/zashboard/compare/v4.17.1...v4.17.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** drop the next-day wording from the low-rate hint ([3a4e8ec](https://github.com/yanjinbin/zashboard/commit/3a4e8ecd766ceaf5f9a43c5266f8758f869a4899))
+
 ## [4.17.1](https://github.com/yanjinbin/zashboard/compare/v4.17.0...v4.17.1) (2026-12-03)
 
 
