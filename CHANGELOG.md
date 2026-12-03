@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.16.3](https://github.com/yanjinbin/zashboard/compare/v4.16.2...v4.16.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** clarify the low-rate node hint ([2cb9092](https://github.com/yanjinbin/zashboard/commit/2cb90924ce1ccf31ef689a94dd9818a6e14352d6))
+
 ## [4.16.2](https://github.com/yanjinbin/zashboard/compare/v4.16.1...v4.16.2) (2026-12-03)
 
 
