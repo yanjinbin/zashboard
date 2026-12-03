@@ -348,8 +348,8 @@ const en = {
     'Are you sure you want to delete the uploaded settings from the core? This action cannot be undone.',
   upgradeSuccess: 'Upgrade successful',
   numberOfChartsInSidebar: 'Number of charts in the sidebar',
-  showDownloadSpeed: 'Only show download speed',
-  showUploadSpeed: 'Only show upload speed',
+  showDownloadSpeed: 'Show download speed',
+  showUploadSpeed: 'Show upload speed',
 
   flushSmartWeights: 'Clear smart weights',
   IPInfoAPI: 'IP info API',

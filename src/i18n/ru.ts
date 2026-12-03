@@ -351,8 +351,8 @@ const ru: LANG_MESSAGE = {
     'Вы уверены, что хотите удалить отправленные в ядро настройки? Это действие нельзя отменить.',
   upgradeSuccess: 'Обновление до новой версии выполнено успешно',
   numberOfChartsInSidebar: 'Количество графиков в боковой панели',
-  showDownloadSpeed: 'Показывать только скорость загрузки',
-  showUploadSpeed: 'Показывать только скорость отдачи',
+  showDownloadSpeed: 'Показывать скорость загрузки',
+  showUploadSpeed: 'Показывать скорость отдачи',
 
   flushSmartWeights: 'Очистить Smart веса',
   IPInfoAPI: 'API информации о IP',
