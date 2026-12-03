@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.19.0](https://github.com/yanjinbin/zashboard/compare/v4.18.0...v4.19.0) (2026-12-03)
+
+
+### Features
+
+* **settings:** toggle sidebar stats and split speed rows ([ac6f99d](https://github.com/yanjinbin/zashboard/commit/ac6f99da5256f0b3a8e4306df4d3b6071b98a848))
+
 ## [4.18.0](https://github.com/yanjinbin/zashboard/compare/v4.17.3...v4.18.0) (2026-12-03)
 
 
