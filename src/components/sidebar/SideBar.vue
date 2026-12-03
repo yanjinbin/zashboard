@@ -76,7 +76,12 @@
         </div>
       </div>
       <template v-if="isSidebarCollapsed">
-        <VerticalInfos v-if="showStatisticsWhenSidebarCollapsed && showSidebarStatistics">
+        <VerticalInfos
+          v-if="
+            showStatisticsWhenSidebarCollapsed &&
+            (showSidebarStatistics || showDownloadSpeed || showUploadSpeed)
+          "
+        >
           <SidebarButtons vertical />
         </VerticalInfos>
         <SidebarButtons
@@ -104,8 +109,10 @@ import { renderRoutes } from '@/helper'
 import { useStorage } from '@/composables/use-storage'
 import {
   isSidebarCollapsed,
+  showDownloadSpeed,
   showSidebarStatistics,
   showStatisticsWhenSidebarCollapsed,
+  showUploadSpeed,
 } from '@/store/settings'
 import dayjs from 'dayjs'
 import { twMerge } from 'tailwind-merge'

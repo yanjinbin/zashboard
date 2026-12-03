@@ -1,7 +1,7 @@
 import { activeConnections, downloadTotal, uploadTotal } from '@/assembly/connections'
 import { downloadSpeed, memory, uploadSpeed } from '@/assembly/overview'
 import { prettyBytesHelper, prettySpeedHelper } from '@/helper/utils'
-import { showDownloadSpeed, showUploadSpeed } from '@/store/settings'
+import { showDownloadSpeed, showSidebarStatistics, showUploadSpeed } from '@/store/settings'
 import {
   ArrowDownIcon,
   ArrowsRightLeftIcon,
@@ -79,6 +79,7 @@ export const sidebarStatItems = computed<SidebarStatItem[]>(() => {
   ].filter((item) => {
     if (item.key === 'download') return showDownloadSpeed.value
     if (item.key === 'upload') return showUploadSpeed.value
+    if (item.key === 'connections' || item.key === 'memory') return showSidebarStatistics.value
 
     return true
   })
@@ -130,6 +131,13 @@ export const sidebarStatGrid = computed<SidebarStatGridItem[]>(() => {
   ].filter((item) => {
     if (item.key === 'dlSpeed') return showDownloadSpeed.value
     if (item.key === 'ulSpeed') return showUploadSpeed.value
+    if (
+      item.key === 'connections' ||
+      item.key === 'memory' ||
+      item.key === 'download' ||
+      item.key === 'upload'
+    )
+      return showSidebarStatistics.value
 
     return true
   })
