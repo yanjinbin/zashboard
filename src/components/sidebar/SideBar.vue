@@ -14,26 +14,48 @@
         :collapsed="isSidebarCollapsed"
       />
       <div
-        v-if="!isSidebarCollapsed"
-        class="sidebar-notice h-[5.5rem] overflow-hidden rounded-lg px-2 py-1"
+        v-if="!isSidebarCollapsed && noticeVisible"
+        class="sidebar-notice flex h-[7rem] flex-col rounded-lg px-2 py-1"
       >
-        <div class="sidebar-notice-track text-base leading-6 font-bold">
-          <p class="pb-3">
-            电信 / 联通宽带用户：晚高峰 AI
-            专用节点不稳定或频繁掉线时，可切换到「AI晚高峰备用组（赔钱机场）」。落地节点与出口 IP
-            不变，仅增加三网优化中继作为 relay，链路更稳定。
-          </p>
-          <p class="pb-3">
-            💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先三网优化或中继组
-          </p>
-          <p class="pb-3">
-            电信 / 联通宽带用户：晚高峰 AI
-            专用节点不稳定或频繁掉线时，可切换到「AI晚高峰备用组（赔钱机场）」。落地节点与出口 IP
-            不变，仅增加三网优化中继作为 relay，链路更稳定。
-          </p>
-          <p class="pb-3">
-            💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先三网优化或中继组
-          </p>
+        <div class="sidebar-notice-viewport min-h-0 flex-1 overflow-hidden">
+          <div class="sidebar-notice-track text-base leading-6 font-bold">
+            <p class="pb-3">
+              电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
+                class="relay-name"
+                >「AI晚高峰备用组（赔钱机场）」</span
+              >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
+            </p>
+            <p class="pb-3">
+              💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先
+              cmin2专线、三网优化
+            </p>
+            <p class="pb-3">
+              电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
+                class="relay-name"
+                >「AI晚高峰备用组（赔钱机场）」</span
+              >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
+            </p>
+            <p class="pb-3">
+              💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先
+              cmin2专线、三网优化
+            </p>
+          </div>
+        </div>
+        <div class="text-base-content/50 flex justify-end gap-3 pt-1 text-[11px] font-normal">
+          <button
+            type="button"
+            class="hover:text-base-content"
+            @click="dismissToday"
+          >
+            今日不见
+          </button>
+          <button
+            type="button"
+            class="hover:text-base-content"
+            @click="dismissForever"
+          >
+            再也不见
+          </button>
         </div>
       </div>
       <template v-if="isSidebarCollapsed">
@@ -58,7 +80,9 @@ import NavMenu, { type NavMenuItem } from '@/components/common/NavMenu.vue'
 import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
 import { ROUTE_ICON_MAP } from '@/constant'
 import { renderRoutes } from '@/helper'
+import { useStorage } from '@/composables/use-storage'
 import { isSidebarCollapsed, showStatisticsWhenSidebarCollapsed } from '@/store/settings'
+import dayjs from 'dayjs'
 import { twMerge } from 'tailwind-merge'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -75,6 +99,18 @@ const { t } = useI18n()
 const route = useRoute()
 const sidebarRef = ref<HTMLDivElement>()
 const navMenuRef = ref<InstanceType<typeof NavMenu>>()
+
+const noticeDismissed = useStorage('config/sidebar-notice-dismissed', '')
+const noticeVisible = computed(
+  () =>
+    noticeDismissed.value !== 'forever' && noticeDismissed.value !== dayjs().format('YYYY-MM-DD'),
+)
+const dismissToday = () => {
+  noticeDismissed.value = dayjs().format('YYYY-MM-DD')
+}
+const dismissForever = () => {
+  noticeDismissed.value = 'forever'
+}
 
 const activeRouteName = computed(() => (typeof route.name === 'string' ? route.name : undefined))
 const navItems = computed<NavMenuItem[]>(() =>
@@ -99,10 +135,16 @@ const handleTransitionEnd = (e: TransitionEvent) => {
   color: var(--color-warning);
 }
 
+.relay-name {
+  color: #e11d48;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 900;
+}
+
 .sidebar-notice-track {
   display: flex;
   flex-direction: column;
-  animation: sidebar-notice-marquee 18s linear infinite;
+  animation: sidebar-notice-marquee 22.5s linear infinite;
   will-change: transform;
 }
 
