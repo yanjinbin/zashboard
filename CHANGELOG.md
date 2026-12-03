@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [4.16.2](https://github.com/yanjinbin/zashboard/compare/v4.16.1...v4.16.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** restore the original relay notice copy ([cfd8486](https://github.com/yanjinbin/zashboard/commit/cfd8486c3cd1c619f20c49ade829bf4a5e9c9129))
+* **sidebar:** rotate both relay copy lines ([fbafd6b](https://github.com/yanjinbin/zashboard/commit/fbafd6b82085f8d0ab0a5cec7be4b9131a53a881))
+
 ## [4.16.1](https://github.com/yanjinbin/zashboard/compare/v4.16.0...v4.16.1) (2026-12-03)
 
 
