@@ -226,7 +226,7 @@ export const showStatisticsWhenSidebarCollapsed = useStorage(
 )
 export const showSidebarStatistics = useStorage('config/show-sidebar-statistics', true)
 export const showDownloadSpeed = useStorage('config/show-download-speed', true)
-export const showUploadSpeed = useStorage('config/show-upload-speed', true)
+export const showUploadSpeed = useStorage('config/show-upload-speed', false)
 export const numberOfChartsInSidebar = useStorage<0 | 1 | 2 | 3>(
   'config/number-of-charts-in-sidebar',
   0,
