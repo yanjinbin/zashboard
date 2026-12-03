@@ -33,29 +33,31 @@
         <div class="sidebar-notice-viewport min-h-0 flex-1 overflow-hidden">
           <div class="sidebar-notice-track text-base leading-6 font-bold">
             <p class="pb-3">
-              电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
+              1. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
                 class="relay-name"
                 >「AI 备用线路」</span
               >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
             </p>
             <p class="pb-3">
-              油管组：💡
+              2. 油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
               >建议白天、非晚高峰使用，晚高峰优先
               <span class="accent">移动专线CMIN2、三网优化</span>
             </p>
+            <p class="pb-3">3. 建议宽带开通 IPv6，可以优化海外访问体验</p>
             <p class="pb-3">
-              电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
+              1. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
                 class="relay-name"
                 >「AI 备用线路」</span
               >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
             </p>
             <p class="pb-3">
-              油管组：💡
+              2. 油管组：💡
               <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
               >建议白天、非晚高峰使用，晚高峰优先
               <span class="accent">移动专线CMIN2、三网优化</span>
             </p>
+            <p class="pb-3">3. 建议宽带开通 IPv6，可以优化海外访问体验</p>
           </div>
         </div>
         <div class="text-base-content/50 flex justify-end gap-3 pt-1 text-[11px] font-normal">
