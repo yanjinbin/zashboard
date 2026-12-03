@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.26.1](https://github.com/yanjinbin/zashboard/compare/v4.26.0...v4.26.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **settings:** align overview defaults ([0cb8d8a](https://github.com/yanjinbin/zashboard/commit/0cb8d8a88179c83d09ecc278b2a80351265f90d9))
+
 ## [4.26.0](https://github.com/yanjinbin/zashboard/compare/v4.25.0...v4.26.0) (2026-12-03)
 
 
