@@ -13,6 +13,15 @@
         :active-key="activeRouteName"
         :collapsed="isSidebarCollapsed"
       />
+      <div
+        v-if="!isSidebarCollapsed"
+        class="sidebar-notice overflow-hidden rounded-lg px-2 py-1.5"
+      >
+        <div class="sidebar-notice-track text-base font-bold tracking-wide whitespace-nowrap">
+          <span class="pr-8">💡 建议白天、非晚高峰使用</span>
+          <span class="pr-8">💡 建议白天、非晚高峰使用</span>
+        </div>
+      </div>
       <template v-if="isSidebarCollapsed">
         <VerticalInfos v-if="showStatisticsWhenSidebarCollapsed">
           <SidebarButtons vertical />
@@ -69,3 +78,32 @@ const handleTransitionEnd = (e: TransitionEvent) => {
   emit('transitionend')
 }
 </script>
+
+<style scoped>
+.sidebar-notice {
+  background: color-mix(in oklab, var(--color-warning) 14%, transparent);
+  color: var(--color-warning);
+}
+
+.sidebar-notice-track {
+  display: inline-flex;
+  animation: sidebar-notice-marquee 10s linear infinite;
+  will-change: transform;
+}
+
+@keyframes sidebar-notice-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-notice-track {
+    animation: none;
+  }
+}
+</style>
