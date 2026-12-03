@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.25.0](https://github.com/yanjinbin/zashboard/compare/v4.24.0...v4.25.0) (2026-12-03)
+
+
+### Features
+
+* **proxies:** re-enable card order numbers ([9b07e54](https://github.com/yanjinbin/zashboard/commit/9b07e54f4451dbba58d829088a3c4ba43e4faab1))
+
 ## [4.24.0](https://github.com/yanjinbin/zashboard/compare/v4.23.0...v4.24.0) (2026-12-03)
 
 
