@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.16.0](https://github.com/yanjinbin/zashboard/compare/v4.15.1...v4.16.0) (2026-12-03)
+
+
+### Features
+
+* **sidebar:** add scrolling low-rate usage notice ([1ea1eaa](https://github.com/yanjinbin/zashboard/commit/1ea1eaaddfc376ddb9188e403289f79a4cb677fe))
+
 ## [4.15.1](https://github.com/yanjinbin/zashboard/compare/v4.15.0...v4.15.1) (2026-12-02)
 
 
