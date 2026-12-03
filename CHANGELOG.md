@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.17.1](https://github.com/yanjinbin/zashboard/compare/v4.17.0...v4.17.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** prefix the low-rate hint with the YouTube group ([e135536](https://github.com/yanjinbin/zashboard/commit/e13553609f1419623ce9f28c08f92b6b7649c347))
+
 ## [4.17.0](https://github.com/yanjinbin/zashboard/compare/v4.16.3...v4.17.0) (2026-12-03)
 
 
