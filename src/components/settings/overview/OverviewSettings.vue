@@ -65,7 +65,7 @@
         >
           <div class="setting-item-label">{{ $t('showDownloadSpeed') }}</div>
           <input
-            v-model="onlyDownloadSpeed"
+            v-model="showDownloadSpeed"
             class="toggle"
             type="checkbox"
           />
@@ -76,7 +76,7 @@
         >
           <div class="setting-item-label">{{ $t('showUploadSpeed') }}</div>
           <input
-            v-model="onlyUploadSpeed"
+            v-model="showUploadSpeed"
             class="toggle"
             type="checkbox"
           />
@@ -157,29 +157,4 @@ const hasVisibleStartupChecks = computed(
 const hasVisibleDesktopSidebar = computed(
   () => !isMiddleScreen.value && (isVisibleSidebarStatistics.value || isVisibleSidebarCharts.value),
 )
-const onlyDownloadSpeed = computed({
-  get: () => showDownloadSpeed.value && !showUploadSpeed.value,
-  set: (value: boolean) => {
-    if (value) {
-      showDownloadSpeed.value = true
-      showUploadSpeed.value = false
-    } else {
-      showDownloadSpeed.value = true
-      showUploadSpeed.value = true
-    }
-  },
-})
-
-const onlyUploadSpeed = computed({
-  get: () => showUploadSpeed.value && !showDownloadSpeed.value,
-  set: (value: boolean) => {
-    if (value) {
-      showUploadSpeed.value = true
-      showDownloadSpeed.value = false
-    } else {
-      showUploadSpeed.value = true
-      showDownloadSpeed.value = true
-    }
-  },
-})
 </script>
