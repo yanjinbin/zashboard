@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [4.15.1](https://github.com/yanjinbin/zashboard/compare/v4.15.0...v4.15.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **settings:** hot reload instead of restarting the core ([9ab5f59](https://github.com/yanjinbin/zashboard/commit/9ab5f59ec25d97ea0b114e3fd7061e5d0c8e37a3))
+* **versions:** allow switching within builds that keep the switcher ([01257cc](https://github.com/yanjinbin/zashboard/commit/01257cc33e290c57e699bf5dc74e13065bdf877e))
+
 ## [4.15.0](https://github.com/yanjinbin/zashboard/compare/v4.14.1...v4.15.0) (2026-12-02)
 
 
