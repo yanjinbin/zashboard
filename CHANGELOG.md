@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.20.2](https://github.com/yanjinbin/zashboard/compare/v4.20.1...v4.20.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **settings:** make speed toggles independent again ([45eee6a](https://github.com/yanjinbin/zashboard/commit/45eee6a94d52b1704b8c4dd670d3c88af50973bc))
+
 ## [4.20.1](https://github.com/yanjinbin/zashboard/compare/v4.20.0...v4.20.1) (2026-12-03)
 
 
