@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.22.0](https://github.com/yanjinbin/zashboard/compare/v4.21.0...v4.22.0) (2026-12-03)
+
+
+### Features
+
+* **settings:** turn sidebar statistics off by default ([eec357f](https://github.com/yanjinbin/zashboard/commit/eec357f13b496177dffc6c9c04148e7191332679))
+
 ## [4.21.0](https://github.com/yanjinbin/zashboard/compare/v4.20.3...v4.21.0) (2026-12-03)
 
 
