@@ -26,8 +26,10 @@
               >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
             </p>
             <p class="pb-3">
-              油管组：💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先
-              cmin2专线、三网优化
+              油管组：💡
+              <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
+              >建议次日白天、非晚高峰使用，晚高峰优先
+              <span class="accent">cmin2专线、三网优化</span>
             </p>
             <p class="pb-3">
               电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
@@ -36,8 +38,10 @@
               >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
             </p>
             <p class="pb-3">
-              油管组：💡 低倍率节点（0.1 / 0.01 倍）建议次日白天、非晚高峰使用，晚高峰优先
-              cmin2专线、三网优化
+              油管组：💡
+              <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
+              >建议次日白天、非晚高峰使用，晚高峰优先
+              <span class="accent">cmin2专线、三网优化</span>
             </p>
           </div>
         </div>
@@ -133,6 +137,11 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 .sidebar-notice {
   background: color-mix(in oklab, var(--color-warning) 14%, transparent);
   color: var(--color-base-content);
+}
+
+.accent {
+  color: #2563eb;
+  font-weight: 900;
 }
 
 .relay-name {
