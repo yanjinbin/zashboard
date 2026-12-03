@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.26.2](https://github.com/yanjinbin/zashboard/compare/v4.26.1...v4.26.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **sidebar:** keep the footer pinned to the bottom ([4bd6eed](https://github.com/yanjinbin/zashboard/commit/4bd6eedd1a4b8193e9a6ea039a34ba8403b55a6c))
+
 ## [4.26.1](https://github.com/yanjinbin/zashboard/compare/v4.26.0...v4.26.1) (2026-12-03)
 
 
