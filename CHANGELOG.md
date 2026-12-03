@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.20.3](https://github.com/yanjinbin/zashboard/compare/v4.20.2...v4.20.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **i18n:** match speed toggle wording to independent behavior ([3869941](https://github.com/yanjinbin/zashboard/commit/38699417dcf0dcc63dfdb5cadc138d117b3bcb94))
+
 ## [4.20.2](https://github.com/yanjinbin/zashboard/compare/v4.20.1...v4.20.2) (2026-12-03)
 
 
