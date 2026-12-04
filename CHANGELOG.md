@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.27.0](https://github.com/yanjinbin/zashboard/compare/v4.26.2...v4.27.0) (2026-12-04)
+
+
+### Features
+
+* **proxies:** show live download speed on proxy cards ([a72804d](https://github.com/yanjinbin/zashboard/commit/a72804db4745f62cc9ee38a3d0372678427efb84))
+
 ## [4.26.2](https://github.com/yanjinbin/zashboard/compare/v4.26.1...v4.26.2) (2026-12-03)
 
 
