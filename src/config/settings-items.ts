@@ -400,6 +400,11 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         section: 'settingsSectionProxyDisplay',
       },
       {
+        key: `${SETTINGS_MENU_KEY.proxies}.showProxyDownloadSpeed`,
+        label: 'showProxyDownloadSpeed',
+        section: 'settingsSectionProxyDisplay',
+      },
+      {
         key: `${SETTINGS_MENU_KEY.proxies}.displayGlobalByMode`,
         label: 'displayGlobalByMode',
         section: 'settingsSectionProxyDisplay',

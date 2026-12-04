@@ -148,6 +148,7 @@ const en = {
   upgradeToAlpha: 'Upgrade to alpha release',
   updateGeoDatabase: 'Update GEO database',
   truncateProxyName: 'Truncate proxy name',
+  showProxyDownloadSpeed: 'Show proxy download speed',
   disableProxiesPageTextSelect: 'Disable text selection on proxies page',
   sourceIPLabels: 'Source IP labels',
   resolveClientHostname: 'Resolve source IP hostnames',

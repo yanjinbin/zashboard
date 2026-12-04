@@ -149,6 +149,7 @@ const zhTW: LANG_MESSAGE = {
   tunMode: 'Tun 模式',
   tunStack: 'Tun 堆疊',
   truncateProxyName: '截斷節點名稱',
+  showProxyDownloadSpeed: '節點顯示下載速度',
   disableProxiesPageTextSelect: '禁用代理頁文字選取',
   sourceIPLabels: '源IP標籤',
   resolveClientHostname: '反向解析來源 IP 主機名稱',

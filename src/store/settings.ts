@@ -333,6 +333,7 @@ export const proxySortType = useStorage<PROXY_SORT_TYPE>(
 )
 export const automaticDisconnection = useStorage('config/automatic-disconnection', true)
 export const truncateProxyName = useStorage('config/truncate-proxy-name', false)
+export const showProxyDownloadSpeed = useStorage('config/show-proxy-download-speed', true)
 export const disableProxiesPageTextSelect = useStorage(
   'config/disable-proxies-page-text-select',
   true,

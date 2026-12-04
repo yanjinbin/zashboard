@@ -29,20 +29,27 @@
       >
     </div>
 
-    <div class="flex h-4 w-full items-center justify-between">
+    <div class="flex h-4 w-full min-w-0 items-center justify-between gap-1">
       <span
         :class="`truncate text-xs tracking-tight ${active ? 'text-primary-content' : 'text-base-content/60'}`"
         @mouseenter="checkTruncation"
       >
         {{ typeDescription }}
       </span>
-      <LatencyTag
-        :class="[isSmallCard && 'h-4! w-8! rounded-md!', 'shrink-0']"
-        :name="node.name"
-        :loading="isLatencyTesting"
-        :group-name="groupName"
-        @click.stop="handlerLatencyTest"
-      />
+      <div class="flex shrink-0 items-center gap-1">
+        <SpeedTag
+          v-if="showProxyDownloadSpeed"
+          :class="[isSmallCard && 'h-4! rounded-md! px-1! text-[10px]!']"
+          :name="node.name"
+        />
+        <LatencyTag
+          :class="[isSmallCard && 'h-4! w-8! rounded-md!', 'shrink-0']"
+          :name="node.name"
+          :loading="isLatencyTesting"
+          :group-name="groupName"
+          @click.stop="handlerLatencyTest"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -58,11 +65,18 @@ import {
 } from '@/helper/proxies-scroll'
 import { proxyLatencyTest } from '@/assembly/proxies'
 import { getIPv6ByName, getTestUrl, proxyMap } from '@/assembly/proxies'
-import { IPv6test, proxyCardSize, proxySortType, truncateProxyName } from '@/store/settings'
+import {
+  IPv6test,
+  proxyCardSize,
+  proxySortType,
+  showProxyDownloadSpeed,
+  truncateProxyName,
+} from '@/store/settings'
 import { computed, inject, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LatencyTag from './LatencyTag.vue'
 import ProxyIcon from './ProxyIcon.vue'
+import SpeedTag from './SpeedTag.vue'
 
 const { t } = useI18n()
 const props = defineProps<{

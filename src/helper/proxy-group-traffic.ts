@@ -26,3 +26,6 @@ export const downloadSpeedByProxyGroup = computed(() => {
 
 export const getDownloadSpeedByProxyGroup = (name: string) =>
   downloadSpeedByProxyGroup.value.get(name) ?? 0
+
+export const getDownloadSpeedByProxy = (name: string) =>
+  downloadSpeedByProxyGroup.value.get(name) ?? 0

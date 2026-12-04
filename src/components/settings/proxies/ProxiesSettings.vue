@@ -141,6 +141,16 @@
             v-model="truncateProxyName"
           />
         </SettingItem>
+        <SettingItem :setting-key="k.showProxyDownloadSpeed">
+          <div class="setting-item-label">
+            {{ $t('showProxyDownloadSpeed') }}
+          </div>
+          <input
+            class="toggle"
+            type="checkbox"
+            v-model="showProxyDownloadSpeed"
+          />
+        </SettingItem>
         <SettingItem :setting-key="k.displayGlobalByMode">
           <div class="setting-item-label">
             {{ $t('displayGlobalByMode') }}
@@ -234,6 +244,7 @@ import {
   speedtestTimeout,
   speedtestUrl,
   truncateProxyName,
+  showProxyDownloadSpeed,
   proxyFolderMode,
   twoColumnProxyGroup,
 } from '@/store/settings'
@@ -256,6 +267,7 @@ const isVisibleGroupTestUrls = useIsSettingVisible(k.groupTestUrls)
 const isVisibleTwoColumnProxyGroup = useIsSettingVisible(k.twoColumnProxyGroup)
 const isVisibleProxyFolderMode = useIsSettingVisible(k.proxyFolderMode)
 const isVisibleTruncateProxyName = useIsSettingVisible(k.truncateProxyName)
+const isVisibleShowProxyDownloadSpeed = useIsSettingVisible(k.showProxyDownloadSpeed)
 const isVisibleDisplayGlobalByMode = useIsSettingVisible(k.displayGlobalByMode)
 const isVisibleProxyPreviewType = useIsSettingVisible(k.proxyPreviewType)
 const isVisibleProxyCardSize = useIsSettingVisible(k.proxyCardSize)
@@ -294,6 +306,7 @@ const hasVisibleProxyStyleItems = computed(() => {
     isVisibleTwoColumnProxyGroup.value ||
     isVisibleProxyFolderMode.value ||
     isVisibleTruncateProxyName.value ||
+    isVisibleShowProxyDownloadSpeed.value ||
     isVisibleDisplayGlobalByMode.value ||
     isVisibleProxyPreviewType.value ||
     isVisibleProxyCardSize.value

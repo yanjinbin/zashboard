@@ -149,6 +149,7 @@ const zh: LANG_MESSAGE = {
   tunMode: 'Tun 模式',
   tunStack: 'Tun 堆栈',
   truncateProxyName: '截断节点名称',
+  showProxyDownloadSpeed: '节点显示下载速度',
   disableProxiesPageTextSelect: '禁用代理页文字选中',
   sourceIPLabels: '源IP标签',
   resolveClientHostname: '反向解析源 IP 主机名',
