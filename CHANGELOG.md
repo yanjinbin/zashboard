@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.27.0](https://github.com/yanjinbin/zashboard/compare/v4.26.2...v4.27.0) (2026-12-04)
+
+
+### Features
+
+* **proxies:** add protocol sort with IPv6 nodes first ([c014d38](https://github.com/yanjinbin/zashboard/commit/c014d3861127f68d50872981231f2cf51458abc2))
+
 ## [4.26.2](https://github.com/yanjinbin/zashboard/compare/v4.26.1...v4.26.2) (2026-12-03)
 
 
