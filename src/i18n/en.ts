@@ -135,6 +135,7 @@ const en = {
   namedesc: 'Name descending',
   latencydesc: 'Latency descending',
   latencyasc: 'Latency ascending',
+  protocolsort: 'Protocol order',
 
   language: 'Language',
   automaticDisconnection: 'Auto disconnect on node switch',

@@ -1,4 +1,4 @@
-import { latencyMapOf, smartOrderMap, type LatencyMap } from '@/assembly/proxies'
+import { latencyMapOf, proxyMap, smartOrderMap, type LatencyMap } from '@/assembly/proxies'
 import { NOT_CONNECTED, PROXY_SORT_TYPE } from '@/constant'
 import { isProxyGroup } from '@/helper'
 import {
@@ -99,6 +99,20 @@ const getSortFunc = (sortType: PROXY_SORT_TYPE, latencyMap: LatencyMap) => {
     return latency === NOT_CONNECTED ? Infinity : latency
   }
   switch (sortType) {
+    case PROXY_SORT_TYPE.PROTOCOL:
+      return (a: string, b: string) => {
+        const ipv6 = Number(isIPv6Node(b)) - Number(isIPv6Node(a))
+        if (ipv6) return ipv6
+
+        const protocol = protocolRank(a) - protocolRank(b)
+        if (protocol) return protocol
+
+        const left = latencyFor(a)
+        const right = latencyFor(b)
+        if (left !== right) return left < right ? -1 : 1
+
+        return 0
+      }
     case PROXY_SORT_TYPE.NAME_ASC:
       return (a: string, b: string) => a.localeCompare(b)
     case PROXY_SORT_TYPE.NAME_DESC:
@@ -110,4 +124,23 @@ const getSortFunc = (sortType: PROXY_SORT_TYPE, latencyMap: LatencyMap) => {
     default:
       return undefined
   }
+}
+
+// Protocol preference for PROXY_SORT_TYPE.PROTOCOL: TUIC, Hy2, AnyTLS, then
+// VLESS; anything else keeps the provider order behind them.
+const PROTOCOL_RANK: Record<string, number> = {
+  tuic: 0,
+  hysteria2: 1,
+  hysteria: 1,
+  anytls: 2,
+  vless: 3,
+}
+const UNKNOWN_PROTOCOL_RANK = 4
+
+const isIPv6Node = (name: string) => /[-_\s](?:ip)?v6$/i.test(name)
+
+const protocolRank = (name: string) => {
+  const type = proxyMap.value[name]?.type?.toLowerCase() ?? ''
+
+  return PROTOCOL_RANK[type] ?? UNKNOWN_PROTOCOL_RANK
 }

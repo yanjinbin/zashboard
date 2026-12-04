@@ -137,6 +137,7 @@ const ru: LANG_MESSAGE = {
   namedesc: 'Имя по убыванию',
   latencydesc: 'Задержка по убыванию',
   latencyasc: 'Задержка по возрастанию',
+  protocolsort: 'По протоколу',
 
   language: 'Язык',
   automaticDisconnection: 'Автоматическое отключение',

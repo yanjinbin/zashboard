@@ -137,6 +137,7 @@ const zh: LANG_MESSAGE = {
   namedesc: '按名称降序',
   latencydesc: '按延迟降序',
   latencyasc: '按延迟升序',
+  protocolsort: '按协议排序',
 
   language: '面板语言',
   automaticDisconnection: '切换节点时自动断开连接',

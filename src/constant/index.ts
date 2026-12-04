@@ -93,6 +93,7 @@ export enum TABLE_WIDTH_MODE {
 
 export enum PROXY_SORT_TYPE {
   DEFAULT = 'defaultsort',
+  PROTOCOL = 'protocolsort',
   NAME_ASC = 'nameasc',
   NAME_DESC = 'namedesc',
   LATENCY_ASC = 'latencyasc',

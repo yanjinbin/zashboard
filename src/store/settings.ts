@@ -329,7 +329,7 @@ export const proxyProviderSearchMode = useStorage<PROXY_SEARCH_MODE>(
 )
 export const proxySortType = useStorage<PROXY_SORT_TYPE>(
   'config/proxy-sort-type',
-  PROXY_SORT_TYPE.DEFAULT,
+  PROXY_SORT_TYPE.PROTOCOL,
 )
 export const automaticDisconnection = useStorage('config/automatic-disconnection', true)
 export const truncateProxyName = useStorage('config/truncate-proxy-name', false)
