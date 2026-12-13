@@ -64,6 +64,10 @@
                 >优化线路；建议宽带开通 <span class="accent">IPv6</span>，可启用
                 <span class="accent">CMIN2</span> 等 IPv6 节点并优化海外访问体验。
               </p>
+              <p class="rainbow-text pb-3">
+                5. 30 元预算（20 元三网优化 vps.taxi + 10 元移动快乐机），实现晚高峰 AI
+                无惧断网封锁冲击、YouTube 4K 无缓冲；移动特别友好，电信联通也很♪٩(´ω`)و♪快乐。
+              </p>
             </template>
           </div>
         </div>
@@ -244,10 +248,18 @@ const handleTransitionEnd = (e: TransitionEvent) => {
   letter-spacing: 0.02em;
 }
 
+.rainbow-text {
+  background: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+}
+
 .sidebar-notice-track {
   display: flex;
   flex-direction: column;
-  animation: sidebar-notice-marquee 28s linear infinite;
+  animation: sidebar-notice-marquee 34s linear infinite;
   will-change: transform;
 }
 
