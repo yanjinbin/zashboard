@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.29.1](https://github.com/yanjinbin/zashboard/compare/v4.29.0...v4.29.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **sidebar:** clarify peak-hour range in sidebar notice ([4471108](https://github.com/yanjinbin/zashboard/commit/447110877560925c318eb171a29d652ce8b8b65d))
+
 ## [4.29.0](https://github.com/yanjinbin/zashboard/compare/v4.28.1...v4.29.0) (2026-12-13)
 
 
