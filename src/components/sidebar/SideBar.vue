@@ -48,10 +48,9 @@
                 >即是最优化配置，一般无需手动切换。
               </p>
               <p class="pb-3">
-                2. 📺 油管组：晚高峰优先选<span class="accent">「美港节点-故障转移」</span>或<span
-                  class="accent"
-                  >「移动专线CMIN2」</span
-                >；💡 <span class="accent">低倍率节点（0.1 倍）</span>建议白天、非晚高峰使用。
+                2. 📺 油管组：晚高峰优先选<span class="accent">「🇺🇸🇭🇰 美港节点-故障转移」</span
+                >或<span class="accent">「⚡ 移动专线CMIN2」</span>；💡
+                <span class="accent">低倍率节点（0.1 倍）</span>建议白天、非晚高峰使用。
               </p>
               <p class="pb-3">
                 3. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
