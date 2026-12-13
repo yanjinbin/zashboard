@@ -13,33 +13,29 @@
         :active-key="activeRouteName"
         :collapsed="isSidebarCollapsed"
       />
-      <div
+      <button
         v-if="!isSidebarCollapsed"
-        class="flex min-h-0 flex-1 flex-col justify-end"
+        type="button"
+        class="sidebar-quick-clean flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
+        :class="{ 'is-running': quickCleaning, 'is-done': quickCleanDone }"
+        :disabled="quickCleaning || !quickCleanAvailable"
+        :title="quickCleanDisabledHint || t('oneClickClean')"
+        @click="runQuickClean"
       >
-        <button
-          type="button"
-          class="sidebar-quick-clean flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
-          :class="{ 'is-running': quickCleaning, 'is-done': quickCleanDone }"
-          :disabled="quickCleaning || !quickCleanAvailable"
-          :title="quickCleanDisabledHint || t('oneClickClean')"
-          @click="runQuickClean"
-        >
-          <CheckIcon
-            v-if="quickCleanDone"
-            class="h-4 w-4"
-          />
-          <BoltIcon
-            v-else
-            class="h-4 w-4"
-            :class="{ 'animate-pulse': quickCleaning }"
-          />
-          {{ quickCleanDone ? t('oneClickCleanSuccessShort') : t('oneClickClean') }}
-        </button>
-      </div>
+        <CheckIcon
+          v-if="quickCleanDone"
+          class="h-4 w-4"
+        />
+        <BoltIcon
+          v-else
+          class="h-4 w-4"
+          :class="{ 'animate-pulse': quickCleaning }"
+        />
+        {{ quickCleanDone ? t('oneClickCleanSuccessShort') : t('oneClickClean') }}
+      </button>
       <div
         v-if="!isSidebarCollapsed && noticeVisible"
-        class="sidebar-notice flex max-h-[60%] min-h-0 flex-col rounded-lg px-2 py-1"
+        class="sidebar-notice flex min-h-0 flex-1 flex-col rounded-lg px-2 py-1"
       >
         <div class="sidebar-notice-viewport min-h-0 flex-1 overflow-hidden">
           <div class="sidebar-notice-track text-base leading-6 font-bold">
@@ -103,7 +99,7 @@
         />
       </template>
       <template v-else>
-        <div class="mt-auto flex flex-col gap-2">
+        <div class="mt-auto flex shrink-0 flex-col gap-2">
           <OverviewCarousel />
           <CommonSidebar class="base-container" />
         </div>
