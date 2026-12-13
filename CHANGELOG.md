@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.28.0](https://github.com/yanjinbin/zashboard/compare/v4.27.0...v4.28.0) (2026-12-13)
+
+
+### Features
+
+* **sidebar:** update sidebar notice tips and unify quick-clean action ([a957a73](https://github.com/yanjinbin/zashboard/commit/a957a7359156d53158da8733dd9bb8de1ce9e991))
+
 ## [4.27.0](https://github.com/yanjinbin/zashboard/compare/v4.26.2...v4.27.0) (2026-12-04)
 
 
