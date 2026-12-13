@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.29.0](https://github.com/yanjinbin/zashboard/compare/v4.28.1...v4.29.0) (2026-12-13)
+
+
+### Features
+
+* **sidebar:** add colorful budget highlight to sidebar notice ([70e45cf](https://github.com/yanjinbin/zashboard/commit/70e45cfeb00a24e901e0fdd188681df4f6ef32b5))
+
 ## [4.28.1](https://github.com/yanjinbin/zashboard/compare/v4.28.0...v4.28.1) (2026-12-13)
 
 
