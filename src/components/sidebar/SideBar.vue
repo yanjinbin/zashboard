@@ -48,13 +48,14 @@
                 >即是最优化配置，一般无需手动切换。
               </p>
               <p class="pb-3">
-                2. 📺 油管组：晚高峰优先选<span class="accent">「🇺🇸🇭🇰 美港节点-故障转移」</span
+                2. 📺 油管组：晚高峰(6点～11点)优先选<span class="accent"
+                  >「🇺🇸🇭🇰 美港节点-故障转移」</span
                 >或<span class="accent">「⚡ 移动专线CMIN2」</span>；💡
                 <span class="accent">低倍率节点（0.1 倍）</span>建议白天、非晚高峰使用。
               </p>
               <p class="pb-3">
-                3. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
-                  class="relay-name"
+                3. 电信 / 联通宽带用户：晚高峰(6点～11点) AI
+                专用节点不稳定或频繁掉线时，可切换到<span class="relay-name"
                   >「🛟 AI 备用线路」</span
                 >。落地节点与出口 IP 不变，仅增加优化中继作为 relay，链路更稳定。
               </p>
@@ -64,8 +65,9 @@
                 <span class="accent">CMIN2</span> 等 IPv6 节点并优化海外访问体验。
               </p>
               <p class="rainbow-text pb-3">
-                5. 一顿午饭钱 30 元（20 元三网优化 vps.taxi + 10 元移动快乐机），实现晚高峰 AI
-                无惧断网封锁冲击、YouTube 4K 无缓冲；移动特别友好，电信联通也很♪٩(´ω`)و♪快乐。
+                5. 一顿午饭钱 30 元（20 元三网优化 vps.taxi + 10
+                元移动快乐机），实现晚高峰(6点～11点) AI 无惧断网封锁冲击、YouTube 4K
+                无缓冲；移动特别友好，电信联通也很♪٩(´ω`)و♪快乐。
               </p>
             </template>
           </div>
