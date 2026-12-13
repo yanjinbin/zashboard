@@ -65,7 +65,7 @@
                 <span class="accent">CMIN2</span> 等 IPv6 节点并优化海外访问体验。
               </p>
               <p class="rainbow-text pb-3">
-                5. 30 元预算（20 元三网优化 vps.taxi + 10 元移动快乐机），实现晚高峰 AI
+                5. 一顿午饭钱 30 元（20 元三网优化 vps.taxi + 10 元移动快乐机），实现晚高峰 AI
                 无惧断网封锁冲击、YouTube 4K 无缓冲；移动特别友好，电信联通也很♪٩(´ω`)و♪快乐。
               </p>
             </template>
