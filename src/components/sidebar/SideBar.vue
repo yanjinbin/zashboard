@@ -13,51 +13,62 @@
         :active-key="activeRouteName"
         :collapsed="isSidebarCollapsed"
       />
-      <button
+      <div
         v-if="!isSidebarCollapsed"
-        type="button"
-        class="sidebar-quick-clean flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
-        :disabled="quickCleaning"
-        @click="runQuickClean"
+        class="flex min-h-0 flex-1 flex-col justify-end"
       >
-        <BoltIcon
-          class="h-4 w-4"
-          :class="{ 'animate-pulse': quickCleaning }"
-        />
-        一键清理并平滑重载
-      </button>
+        <button
+          type="button"
+          class="sidebar-quick-clean flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
+          :class="{ 'is-running': quickCleaning, 'is-done': quickCleanDone }"
+          :disabled="quickCleaning || !quickCleanAvailable"
+          :title="quickCleanDisabledHint || t('oneClickClean')"
+          @click="runQuickClean"
+        >
+          <CheckIcon
+            v-if="quickCleanDone"
+            class="h-4 w-4"
+          />
+          <BoltIcon
+            v-else
+            class="h-4 w-4"
+            :class="{ 'animate-pulse': quickCleaning }"
+          />
+          {{ quickCleanDone ? t('oneClickCleanSuccessShort') : t('oneClickClean') }}
+        </button>
+      </div>
       <div
         v-if="!isSidebarCollapsed && noticeVisible"
-        class="sidebar-notice flex min-h-0 flex-1 flex-col rounded-lg px-2 py-1"
+        class="sidebar-notice flex max-h-[60%] min-h-0 flex-col rounded-lg px-2 py-1"
       >
         <div class="sidebar-notice-viewport min-h-0 flex-1 overflow-hidden">
           <div class="sidebar-notice-track text-base leading-6 font-bold">
-            <p class="pb-3">
-              1. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
-                class="relay-name"
-                >「AI 备用线路」</span
-              >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
-            </p>
-            <p class="pb-3">
-              2. 油管组：💡
-              <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
-              >建议白天、非晚高峰使用，晚高峰优先
-              <span class="accent">移动专线CMIN2、三网优化</span>
-            </p>
-            <p class="pb-3">3. 建议宽带开通 IPv6，可以优化海外访问体验</p>
-            <p class="pb-3">
-              1. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
-                class="relay-name"
-                >「AI 备用线路」</span
-              >。落地节点与出口 IP 不变，仅增加三网优化中继作为 relay，链路更稳定。
-            </p>
-            <p class="pb-3">
-              2. 油管组：💡
-              <span class="accent">低倍率节点（0.1 / 0.01 倍）</span
-              >建议白天、非晚高峰使用，晚高峰优先
-              <span class="accent">移动专线CMIN2、三网优化</span>
-            </p>
-            <p class="pb-3">3. 建议宽带开通 IPv6，可以优化海外访问体验</p>
+            <template
+              v-for="copy in 2"
+              :key="copy"
+            >
+              <p class="pb-3">
+                1. 默认配置：各策略组默认选中的<span class="accent">第一个选项</span
+                >即是最优化配置，一般无需手动切换。
+              </p>
+              <p class="pb-3">
+                2. 📺 油管组：晚高峰优先选<span class="accent">「美港节点-故障转移」</span>或<span
+                  class="accent"
+                  >「移动专线CMIN2」</span
+                >；💡 <span class="accent">低倍率节点（0.1 倍）</span>建议白天、非晚高峰使用。
+              </p>
+              <p class="pb-3">
+                3. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
+                  class="relay-name"
+                  >「AI 备用线路」</span
+                >。落地节点与出口 IP 不变，仅增加优化中继作为 relay，链路更稳定。
+              </p>
+              <p class="pb-3">
+                4. 宽带与 IPv6：本订阅已针对<span class="accent">移动宽带</span
+                >优化线路；建议宽带开通 <span class="accent">IPv6</span>，可启用
+                <span class="accent">CMIN2</span> 等 IPv6 节点并优化海外访问体验。
+              </p>
+            </template>
           </div>
         </div>
         <div class="text-base-content/50 flex justify-end gap-3 pt-1 text-[11px] font-normal">
@@ -103,10 +114,9 @@
 
 <script setup lang="ts">
 import NavMenu, { type NavMenuItem } from '@/components/common/NavMenu.vue'
-import { flushDNSCache, flushFakeIP, reloadConfigs } from '@/assembly/config'
-import { notifyActionPending, showNotification } from '@/helper/notification'
-import { notifyRequestError } from '@/helper/request-error'
-import { BoltIcon } from '@heroicons/vue/24/outline'
+import { backendActions } from '@/helper/backend-actions'
+import { BACKEND_ITEM_KEYS } from '@/config/settings-items'
+import { BoltIcon, CheckIcon } from '@heroicons/vue/24/outline'
 import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
 import { ROUTE_ICON_MAP } from '@/constant'
 import { renderRoutes } from '@/helper'
@@ -120,7 +130,7 @@ import {
 } from '@/store/settings'
 import dayjs from 'dayjs'
 import { twMerge } from 'tailwind-merge'
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import OverviewCarousel from './OverviewCarousel.vue'
@@ -148,22 +158,44 @@ const dismissForever = () => {
   noticeDismissed.value = 'forever'
 }
 
-const quickCleaning = ref(false)
+const quickCleanDone = ref(false)
+const quickCleanDoneTimer = ref<ReturnType<typeof setTimeout>>()
+const quickCleanAction = computed(() =>
+  backendActions.value.find((action) => action.key === BACKEND_ITEM_KEYS.oneClickClean),
+)
+const quickCleaning = computed(() => quickCleanAction.value?.running === true)
+const quickCleanAvailable = computed(() => !!quickCleanAction.value)
+const quickCleanDisabledHint = computed(() =>
+  quickCleanAvailable.value ? '' : t('oneClickCleanUnavailable'),
+)
+
 const runQuickClean = async () => {
-  if (quickCleaning.value) return
-  quickCleaning.value = true
-  const key = notifyActionPending('oneClickClean')
-  try {
-    await flushDNSCache()
-    await flushFakeIP()
-    await reloadConfigs()
-    showNotification({ key, content: 'oneClickCleanSuccess', type: 'alert-success' })
-  } catch (e) {
-    notifyRequestError(e, key)
-  } finally {
-    quickCleaning.value = false
-  }
+  const action = quickCleanAction.value
+  if (!action || quickCleaning.value) return
+  clearTimeout(quickCleanDoneTimer.value)
+  quickCleanDone.value = false
+  action.run()
+  // `run()` resolves the request internally; wait for the shared running flag to settle.
+  const startedAt = Date.now()
+  await new Promise<void>((resolve) => {
+    const tick = () => {
+      const stillRunning = backendActions.value.find(
+        (a) => a.key === BACKEND_ITEM_KEYS.oneClickClean,
+      )?.running
+      // Give `run()` a frame to flip the flag before watching it fall back to false.
+      if (stillRunning || Date.now() - startedAt < 300) {
+        setTimeout(tick, 120)
+        return
+      }
+      resolve()
+    }
+    setTimeout(tick, 120)
+  })
+  quickCleanDone.value = true
+  quickCleanDoneTimer.value = setTimeout(() => (quickCleanDone.value = false), 2000)
 }
+
+onBeforeUnmount(() => clearTimeout(quickCleanDoneTimer.value))
 
 const activeRouteName = computed(() => (typeof route.name === 'string' ? route.name : undefined))
 const navItems = computed<NavMenuItem[]>(() =>
@@ -219,7 +251,7 @@ const handleTransitionEnd = (e: TransitionEvent) => {
 .sidebar-notice-track {
   display: flex;
   flex-direction: column;
-  animation: sidebar-notice-marquee 22.5s linear infinite;
+  animation: sidebar-notice-marquee 28s linear infinite;
   will-change: transform;
 }
 

@@ -57,6 +57,8 @@ const isFakeIPFlushing = ref(false)
 const isSmartWeightsFlushing = ref(false)
 const isOneClickCleaning = ref(false)
 
+export const isQuickCleaning = isOneClickCleaning
+
 const flushAllAndRestart = async () => {
   await flushDNSCache()
   await flushFakeIP()
@@ -96,6 +98,15 @@ const runOnce = async (
     running.value = false
   }
 }
+
+/**
+ * Clean DNS/FakeIP caches and hot reload configs without dropping connections.
+ * Shared by the settings page action and the sidebar quick button.
+ */
+export const runOneClickClean = () =>
+  runOnce('oneClickClean', isOneClickCleaning, flushAllAndRestart, 'oneClickCleanSuccess', () =>
+    setTimeout(reloadAll, 2000),
+  )
 
 export const backendActions = computed<BackendAction[]>(() => {
   if (!activeBackend.value) return []
@@ -203,14 +214,7 @@ export const backendActions = computed<BackendAction[]>(() => {
       icon: BoltIcon,
       running: isOneClickCleaning.value,
       opensModal: false,
-      run: () =>
-        runOnce(
-          'oneClickClean',
-          isOneClickCleaning,
-          flushAllAndRestart,
-          'oneClickCleanSuccess',
-          () => setTimeout(reloadAll, 2000),
-        ),
+      run: runOneClickClean,
     })
   }
 
