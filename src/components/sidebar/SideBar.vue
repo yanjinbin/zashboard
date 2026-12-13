@@ -56,7 +56,7 @@
               <p class="pb-3">
                 3. 电信 / 联通宽带用户：晚高峰 AI 专用节点不稳定或频繁掉线时，可切换到<span
                   class="relay-name"
-                  >「AI 备用线路」</span
+                  >「🛟 AI 备用线路」</span
                 >。落地节点与出口 IP 不变，仅增加优化中继作为 relay，链路更稳定。
               </p>
               <p class="pb-3">
