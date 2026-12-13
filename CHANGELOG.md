@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.28.1](https://github.com/yanjinbin/zashboard/compare/v4.28.0...v4.28.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **sidebar:** prevent quick-clean button from overlapping nav menu ([af1923f](https://github.com/yanjinbin/zashboard/commit/af1923fcd1bb6ec51d4a77e4c4926639169f5d86))
+
 ## [4.28.0](https://github.com/yanjinbin/zashboard/compare/v4.27.0...v4.28.0) (2026-12-13)
 
 
