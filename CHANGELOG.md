@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.30.0](https://github.com/yanjinbin/zashboard/compare/v4.29.1...v4.30.0) (2026-12-14)
+
+
+### Features
+
+* **proxies:** add hover tips for proxy groups ([bfe759f](https://github.com/yanjinbin/zashboard/commit/bfe759fe7a84b5fa8144d111740127b548eeeaa4))
+
 ## [4.29.1](https://github.com/yanjinbin/zashboard/compare/v4.29.0...v4.29.1) (2026-12-13)
 
 
