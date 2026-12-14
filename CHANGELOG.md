@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.31.0](https://github.com/yanjinbin/zashboard/compare/v4.30.0...v4.31.0) (2026-12-14)
+
+
+### Features
+
+* **ui:** expand proxy group tips, add sidebar nav tips, and bust version cache ([647d845](https://github.com/yanjinbin/zashboard/commit/647d845c70ca95a3057fc7ada85ff5002cf04f7a))
+
 ## [4.30.0](https://github.com/yanjinbin/zashboard/compare/v4.29.1...v4.30.0) (2026-12-14)
 
 
