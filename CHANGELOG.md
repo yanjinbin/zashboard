@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.32.0](https://github.com/yanjinbin/zashboard/compare/v4.31.0...v4.32.0) (2026-12-14)
+
+
+### Features
+
+* **sidebar:** add hover tip for quick-clean button ([44c3bef](https://github.com/yanjinbin/zashboard/commit/44c3befa8fb1e66c34b71a8ce33a04daf60f62f3))
+
 ## [4.31.0](https://github.com/yanjinbin/zashboard/compare/v4.30.0...v4.31.0) (2026-12-14)
 
 
