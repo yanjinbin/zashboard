@@ -119,7 +119,7 @@ import { backendActions } from '@/helper/backend-actions'
 import { BACKEND_ITEM_KEYS } from '@/config/settings-items'
 import { BoltIcon, CheckIcon } from '@heroicons/vue/24/outline'
 import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
-import { ROUTE_ICON_MAP } from '@/constant'
+import { ROUTE_ICON_MAP, ROUTE_NAME } from '@/constant'
 import { renderRoutes } from '@/helper'
 import { useStorage } from '@/composables/use-storage'
 import {
@@ -198,6 +198,17 @@ const runQuickClean = async () => {
 
 onBeforeUnmount(() => clearTimeout(quickCleanDoneTimer.value))
 
+const SIDEBAR_NAV_TIPS: Partial<Record<ROUTE_NAME, string>> = {
+  [ROUTE_NAME.overview]: '实时网速、流量统计、节点连通性与出口 IP 检测',
+  [ROUTE_NAME.proxies]: '切换各策略组节点、测速与查看线路状态',
+  [ROUTE_NAME.connections]: '查看和筛选实时与历史网络连接，定位流量去向',
+  [ROUTE_NAME.logs]: '实时查看内核运行日志，排查分流与连通问题',
+  [ROUTE_NAME.rules]: '查看分流规则与规则集命中次数，核对域名匹配',
+  [ROUTE_NAME.shlii]: '查看 Shlii 自建实例状态、已用流量与到期时间',
+  [ROUTE_NAME.vpsTaxi]: '查看 VPS.Taxi 美西主力机本周期流量、每日明细与续费时间',
+  [ROUTE_NAME.settings]: '配置面板外观、内核参数、后端切换与版本升级',
+}
+
 const activeRouteName = computed(() => (typeof route.name === 'string' ? route.name : undefined))
 const navItems = computed<NavMenuItem[]>(() =>
   renderRoutes.value.map((r) => ({
@@ -205,6 +216,7 @@ const navItems = computed<NavMenuItem[]>(() =>
     label: t(r),
     icon: ROUTE_ICON_MAP[r],
     to: { name: r },
+    tip: SIDEBAR_NAV_TIPS[r],
   })),
 )
 

@@ -138,11 +138,13 @@ const canUpgrade = computed(
   () => Boolean(selectedTag.value) && selectedTag.value !== currentTag.value,
 )
 
-const load = async () => {
+const load = async (bustCache = false) => {
   loading.value = true
 
   try {
-    const response = await fetch(RELEASES_URL, {
+    const url = bustCache ? `${RELEASES_URL}&_t=${Date.now()}` : RELEASES_URL
+    const response = await fetch(url, {
+      cache: 'no-store',
       headers: { Accept: 'application/vnd.github+json' },
     })
 
@@ -152,7 +154,7 @@ const load = async () => {
 
     releases.value = body.filter((release) => !release.draft)
 
-    if (!selectedTag.value) {
+    if (!selectedTag.value || selectedTag.value === currentTag.value) {
       selectedTag.value = switchableReleases.value[0]?.tag_name ?? ''
     }
 
@@ -164,7 +166,7 @@ const load = async () => {
   }
 }
 
-const refresh = () => void load()
+const refresh = () => void load(true)
 
 const upgrade = async () => {
   if (!canUpgrade.value || upgrading.value) return

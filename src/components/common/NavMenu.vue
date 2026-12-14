@@ -49,6 +49,7 @@
 
 <script setup lang="ts">
 import { useTooltip } from '@/composables/use-tooltip'
+import { buildProxyTipContent } from '@/config/proxy-group-tips'
 import {
   ArrowsRightLeftIcon,
   Cog6ToothIcon,
@@ -69,6 +70,7 @@ export type NavMenuItem = {
   label: string
   icon: Component
   to?: RouteLocationRaw
+  tip?: string
 }
 
 const props = defineProps<{
@@ -114,8 +116,19 @@ const clickHandler = (item: NavMenuItem) => {
 }
 
 const mouseenterHandler = (e: MouseEvent, item: NavMenuItem) => {
-  if (!props.collapsed) return
-  showTip(e, item.label, { placement: 'right' })
+  if (props.collapsed) {
+    const content = item.tip ? buildProxyTipContent(item.tip, item.label) : item.label
+    showTip(e, content, { placement: 'right', maxWidth: 240 })
+    return
+  }
+
+  if (!item.tip) return
+
+  showTip(e, buildProxyTipContent(item.tip), {
+    placement: 'right',
+    delay: [250, 0],
+    maxWidth: 240,
+  })
 }
 
 const bindingOf = (item: NavMenuItem) =>
