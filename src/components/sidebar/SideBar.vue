@@ -19,7 +19,7 @@
         class="sidebar-quick-clean flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
         :class="{ 'is-running': quickCleaning, 'is-done': quickCleanDone }"
         :disabled="quickCleaning || !quickCleanAvailable"
-        :title="quickCleanDisabledHint || t('oneClickClean')"
+        @mouseenter="showQuickCleanTip"
         @click="runQuickClean"
       >
         <CheckIcon
@@ -115,6 +115,8 @@
 
 <script setup lang="ts">
 import NavMenu, { type NavMenuItem } from '@/components/common/NavMenu.vue'
+import { useTooltip } from '@/composables/use-tooltip'
+import { buildProxyTipContent } from '@/config/proxy-group-tips'
 import { backendActions } from '@/helper/backend-actions'
 import { BACKEND_ITEM_KEYS } from '@/config/settings-items'
 import { BoltIcon, CheckIcon } from '@heroicons/vue/24/outline'
@@ -143,6 +145,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { showTip } = useTooltip()
 const route = useRoute()
 const sidebarRef = ref<HTMLDivElement>()
 const navMenuRef = ref<InstanceType<typeof NavMenu>>()
@@ -169,6 +172,18 @@ const quickCleanAvailable = computed(() => !!quickCleanAction.value)
 const quickCleanDisabledHint = computed(() =>
   quickCleanAvailable.value ? '' : t('oneClickCleanUnavailable'),
 )
+
+const QUICK_CLEAN_TIP =
+  '清理 DNS / FakeIP 缓存并平滑重载配置。\n当 Chrome 无法访问外网、YouTube、Google，或 OpenAI / Claude / Gemini / Antigravity 等 AI 服务异常时，点此一键恢复。'
+
+const showQuickCleanTip = (e: Event) => {
+  const tip = quickCleanDisabledHint.value || QUICK_CLEAN_TIP
+  showTip(e, buildProxyTipContent(tip), {
+    placement: 'right',
+    delay: [250, 0],
+    maxWidth: 280,
+  })
+}
 
 const runQuickClean = async () => {
   const action = quickCleanAction.value
