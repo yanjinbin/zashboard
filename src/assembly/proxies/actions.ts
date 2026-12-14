@@ -116,3 +116,56 @@ export const proxyProviderHealthCheck = (name: string) => driver().proxies.healt
 export const fetchSmartWeights = () => driver().proxies.fetchSmartWeights()
 
 export const flushSmartGroupWeights = () => driver().proxies.flushSmartWeights()
+
+export const resetAllProxyGroups = async () => {
+  await fetchProxies()
+
+  const groupNames = [
+    ...proxyGroupList.value,
+    ...(proxyMap.value[GLOBAL]?.all?.length ? [GLOBAL] : []),
+  ]
+  const changedGroups = new Set<string>()
+  let firstError: unknown = null
+
+  for (const groupName of groupNames) {
+    const group = proxyMap.value[groupName]
+    if (!group?.all?.length) continue
+
+    const type = group.type.toLowerCase()
+    try {
+      if (type === PROXY_TYPE.Selector) {
+        const firstProxy = group.all[0]
+        if (firstProxy && group.now !== firstProxy) {
+          await driver().proxies.select(groupName, firstProxy)
+          changedGroups.add(groupName)
+        }
+      } else if (
+        (type === PROXY_TYPE.URLTest ||
+          type === PROXY_TYPE.Fallback ||
+          type === PROXY_TYPE.Smart) &&
+        group.fixed
+      ) {
+        await driver().proxies.clearFixed(groupName)
+        changedGroups.add(groupName)
+      }
+    } catch (e) {
+      firstError ??= e
+    }
+  }
+
+  if (automaticDisconnection.value && changedGroups.size > 0) {
+    activeConnections.value
+      .filter((c) =>
+        connectionAccessor()
+          .chains(c)
+          .some((chain) => changedGroups.has(chain)),
+      )
+      .forEach((c) => disconnectById(c.id).catch(() => {}))
+  }
+
+  await fetchProxies()
+
+  if (firstError) {
+    throw firstError
+  }
+}

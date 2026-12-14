@@ -721,6 +721,10 @@ const zh: LANG_MESSAGE = {
   versionsLatestAlready: '已是最新版本',
   oneClickClean: '一键清理并平滑重载',
   oneClickCleanSuccess: '已清空 DNS 与 FakeIP，并热重载配置，未中断现有连接',
+  resetProxyGroups: '一键重置代理组',
+  resetProxyGroupsSuccess: '已将所有代理组选择重置为默认第 1 个',
+  resetProxyGroupsSuccessShort: '已重置代理组',
+  resetProxyGroupsUnavailable: '仅 Clash / mihomo 后端支持一键重置代理组',
 }
 
 export default zh

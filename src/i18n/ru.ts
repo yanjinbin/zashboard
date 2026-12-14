@@ -740,6 +740,10 @@ const ru: LANG_MESSAGE = {
   versionsLatestAlready: 'Уже последняя версия',
   oneClickClean: 'Очистить и горячо перезагрузить',
   oneClickCleanSuccess: 'Кэш DNS и FakeIP очищен, конфиг перезагружен без разрыва соединений',
+  resetProxyGroups: 'Сбросить прокси-группы',
+  resetProxyGroupsSuccess: 'Выбор всех прокси-групп сброшен на 1-й узел по умолчанию',
+  resetProxyGroupsSuccessShort: 'Группы сброшены',
+  resetProxyGroupsUnavailable: 'Сброс прокси-групп доступен только для бэкенда Clash/mihomo',
 }
 
 export default ru

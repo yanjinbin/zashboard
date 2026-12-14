@@ -90,6 +90,12 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         keywords: ['flush', 'dns', 'fakeip', 'restart', 'reload'],
       },
       {
+        key: `${SETTINGS_MENU_KEY.backend}.resetProxyGroups`,
+        label: 'resetProxyGroups',
+        section: 'settingsSectionCoreOperations',
+        keywords: ['reset', 'proxy', 'group', 'default', 'first'],
+      },
+      {
         key: `${SETTINGS_MENU_KEY.backend}.flushSmartWeights`,
         label: 'flushSmartWeights',
         section: 'settingsSectionCoreOperations',

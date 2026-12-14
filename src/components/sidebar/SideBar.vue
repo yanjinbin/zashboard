@@ -33,6 +33,26 @@
         />
         {{ quickCleanDone ? t('oneClickCleanSuccessShort') : t('oneClickClean') }}
       </button>
+      <button
+        v-if="!isSidebarCollapsed"
+        type="button"
+        class="sidebar-quick-clean flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold"
+        :class="{ 'is-running': quickResetting, 'is-done': quickResetDone }"
+        :disabled="quickResetting || !quickResetAvailable"
+        @mouseenter="showQuickResetTip"
+        @click="runQuickReset"
+      >
+        <CheckIcon
+          v-if="quickResetDone"
+          class="h-4 w-4"
+        />
+        <ArrowUturnLeftIcon
+          v-else
+          class="h-4 w-4"
+          :class="{ 'animate-pulse': quickResetting }"
+        />
+        {{ quickResetDone ? t('resetProxyGroupsSuccessShort') : t('resetProxyGroups') }}
+      </button>
       <div
         v-if="!isSidebarCollapsed && noticeVisible"
         class="sidebar-notice flex min-h-0 flex-1 flex-col rounded-lg px-2 py-1"
@@ -119,7 +139,7 @@ import { useTooltip } from '@/composables/use-tooltip'
 import { buildProxyTipContent } from '@/config/proxy-group-tips'
 import { backendActions } from '@/helper/backend-actions'
 import { BACKEND_ITEM_KEYS } from '@/config/settings-items'
-import { BoltIcon, CheckIcon } from '@heroicons/vue/24/outline'
+import { ArrowUturnLeftIcon, BoltIcon, CheckIcon } from '@heroicons/vue/24/outline'
 import CommonSidebar from '@/components/sidebar/CommonCtrl.vue'
 import { ROUTE_ICON_MAP, ROUTE_NAME } from '@/constant'
 import { renderRoutes } from '@/helper'
@@ -211,7 +231,57 @@ const runQuickClean = async () => {
   quickCleanDoneTimer.value = setTimeout(() => (quickCleanDone.value = false), 2000)
 }
 
-onBeforeUnmount(() => clearTimeout(quickCleanDoneTimer.value))
+const quickResetDone = ref(false)
+const quickResetDoneTimer = ref<ReturnType<typeof setTimeout>>()
+const quickResetAction = computed(() =>
+  backendActions.value.find((action) => action.key === BACKEND_ITEM_KEYS.resetProxyGroups),
+)
+const quickResetting = computed(() => quickResetAction.value?.running === true)
+const quickResetAvailable = computed(() => !!quickResetAction.value)
+const quickResetDisabledHint = computed(() =>
+  quickResetAvailable.value ? '' : t('resetProxyGroupsUnavailable'),
+)
+
+const QUICK_RESET_TIP =
+  '功能：将所有策略组一键重置为默认第 1 个选项，并清除手动固定节点。\n适用：手动切过多个策略组后想快速恢复默认最优配置。'
+
+const showQuickResetTip = (e: Event) => {
+  const tip = quickResetDisabledHint.value || QUICK_RESET_TIP
+  showTip(e, buildProxyTipContent(tip), {
+    placement: 'right',
+    delay: [250, 0],
+    maxWidth: 280,
+  })
+}
+
+const runQuickReset = async () => {
+  const action = quickResetAction.value
+  if (!action || quickResetting.value) return
+  clearTimeout(quickResetDoneTimer.value)
+  quickResetDone.value = false
+  action.run()
+  const startedAt = Date.now()
+  await new Promise<void>((resolve) => {
+    const tick = () => {
+      const stillRunning = backendActions.value.find(
+        (a) => a.key === BACKEND_ITEM_KEYS.resetProxyGroups,
+      )?.running
+      if (stillRunning || Date.now() - startedAt < 300) {
+        setTimeout(tick, 120)
+        return
+      }
+      resolve()
+    }
+    setTimeout(tick, 120)
+  })
+  quickResetDone.value = true
+  quickResetDoneTimer.value = setTimeout(() => (quickResetDone.value = false), 2000)
+}
+
+onBeforeUnmount(() => {
+  clearTimeout(quickCleanDoneTimer.value)
+  clearTimeout(quickResetDoneTimer.value)
+})
 
 const SIDEBAR_NAV_TIPS: Partial<Record<ROUTE_NAME, string>> = {
   [ROUTE_NAME.overview]: '实时网速、流量统计、节点连通性与出口 IP 检测',

@@ -721,6 +721,10 @@ const zhTW: LANG_MESSAGE = {
   versionsLatestAlready: '已是最新版本',
   oneClickClean: '一鍵清理並平滑重載',
   oneClickCleanSuccess: '已清空 DNS 與 FakeIP，並熱重載配置，未中斷現有連線',
+  resetProxyGroups: '一鍵重設代理組',
+  resetProxyGroupsSuccess: '已將所有代理組選擇重設為預設第 1 個',
+  resetProxyGroupsSuccessShort: '已重設代理組',
+  resetProxyGroupsUnavailable: '僅 Clash / mihomo 後端支援一鍵重設代理組',
 }
 
 export default zhTW

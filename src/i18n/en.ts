@@ -737,6 +737,10 @@ const en = {
   versionsLatestAlready: 'Already up to date',
   oneClickClean: 'Clean & hot reload',
   oneClickCleanSuccess: 'DNS and FakeIP cleared, configs hot reloaded without dropping connections',
+  resetProxyGroups: 'Reset proxy groups',
+  resetProxyGroupsSuccess: 'All proxy groups reset to their 1st default node',
+  resetProxyGroupsSuccessShort: 'Proxy groups reset',
+  resetProxyGroupsUnavailable: 'Reset proxy groups is only available on Clash/mihomo backends',
 }
 
 export type LANG_MESSAGE = typeof en

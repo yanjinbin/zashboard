@@ -10,6 +10,7 @@ import {
 } from '@/assembly/proxies'
 import { useCtrlsBar } from '@/composables/use-ctrls-bar'
 import { PROXY_SORT_TYPE, PROXY_TAB_TYPE, ROUTE_NAME, SETTINGS_MENU_KEY } from '@/constant'
+import { isQuickResettingProxyGroups, runResetProxyGroups } from '@/helper/backend-actions'
 import { renderProxiesPageItems } from '@/helper/proxies'
 import { isProxyNodeSearchMode, toggleProxySearchMode } from '@/helper/proxy-search'
 import { getMinCardWidth } from '@/helper/utils'
@@ -31,6 +32,7 @@ import {
 } from '@/store/settings'
 import {
   ArrowPathIcon,
+  ArrowUturnLeftIcon,
   BoltIcon,
   ChevronDownIcon,
   ChevronUpIcon,
@@ -186,6 +188,21 @@ export default defineComponent({
             label: t(value),
           }))}
         />
+      )
+
+      const resetAllGroups = proxiesTabShow.value === PROXY_TAB_TYPE.PROXIES && (
+        <button
+          class="btn btn-circle btn-sm"
+          title={t('resetProxyGroups')}
+          disabled={isQuickResettingProxyGroups.value}
+          onClick={runResetProxyGroups}
+        >
+          {isQuickResettingProxyGroups.value ? (
+            <span class="loading loading-spinner loading-sm"></span>
+          ) : (
+            <ArrowUturnLeftIcon class="h-4 w-4" />
+          )}
+        </button>
       )
 
       const latencyTestAll = can('latencyTest') && (
@@ -370,6 +387,7 @@ export default defineComponent({
             {settingsModal}
             {manageEntriesIcon}
             {toggleCollapseAll}
+            {resetAllGroups}
             {latencyTestAll}
           </div>
         </div>
@@ -382,6 +400,7 @@ export default defineComponent({
           {settingsModal}
           {manageEntriesIcon}
           {toggleCollapseAll}
+          {resetAllGroups}
           {latencyTestAll}
         </div>
       )

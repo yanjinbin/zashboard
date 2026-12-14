@@ -6,7 +6,12 @@ import {
   reloadConfigs,
   updateGeoData,
 } from '@/assembly/config'
-import { fetchProxies, flushSmartGroupWeights, hasSmartGroup } from '@/assembly/proxies'
+import {
+  fetchProxies,
+  flushSmartGroupWeights,
+  hasSmartGroup,
+  resetAllProxyGroups,
+} from '@/assembly/proxies'
 import { fetchRules } from '@/assembly/rules'
 import { restartCore } from '@/assembly/version'
 import { BACKEND_ITEM_KEYS } from '@/config/settings-items'
@@ -21,6 +26,7 @@ import {
   ArrowPathIcon,
   ArrowPathRoundedSquareIcon,
   ArrowUpCircleIcon,
+  ArrowUturnLeftIcon,
   BoltIcon,
   DocumentTextIcon,
   PencilSquareIcon,
@@ -56,8 +62,10 @@ const isDNSCacheFlushing = ref(false)
 const isFakeIPFlushing = ref(false)
 const isSmartWeightsFlushing = ref(false)
 const isOneClickCleaning = ref(false)
+const isResettingProxyGroups = ref(false)
 
 export const isQuickCleaning = isOneClickCleaning
+export const isQuickResettingProxyGroups = isResettingProxyGroups
 
 const flushAllAndRestart = async () => {
   await flushDNSCache()
@@ -106,6 +114,14 @@ const runOnce = async (
 export const runOneClickClean = () =>
   runOnce('oneClickClean', isOneClickCleaning, flushAllAndRestart, 'oneClickCleanSuccess', () =>
     setTimeout(reloadAll, 2000),
+  )
+
+export const runResetProxyGroups = () =>
+  runOnce(
+    'resetProxyGroups',
+    isResettingProxyGroups,
+    resetAllProxyGroups,
+    'resetProxyGroupsSuccess',
   )
 
 export const backendActions = computed<BackendAction[]>(() => {
@@ -215,6 +231,14 @@ export const backendActions = computed<BackendAction[]>(() => {
       running: isOneClickCleaning.value,
       opensModal: false,
       run: runOneClickClean,
+    })
+    actions.push({
+      key: k.resetProxyGroups,
+      label: 'resetProxyGroups',
+      icon: ArrowUturnLeftIcon,
+      running: isResettingProxyGroups.value,
+      opensModal: false,
+      run: runResetProxyGroups,
     })
   }
 
