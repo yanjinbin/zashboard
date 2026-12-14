@@ -1,32 +1,42 @@
 <template>
   <div
     :class="cardClass"
+    @mouseenter="handleCardMouseEnter"
     @contextmenu.stop.prevent="handlerLatencyTest"
   >
-    <div
-      class="w-full flex-1 text-sm"
-      :class="truncateProxyName && 'truncate'"
-      @mouseenter="checkTruncation"
-    >
-      <span
-        v-if="order"
-        class="text-base-content/40 mr-1 text-xs tabular-nums"
-        >{{ order }}.</span
+    <div class="flex w-full flex-1 items-start gap-1">
+      <div
+        ref="nameRef"
+        class="min-w-0 flex-1 text-sm"
+        :class="truncateProxyName && 'truncate'"
+        @mouseenter="handleNameMouseEnter"
       >
-      <ProxyIcon
-        v-if="node?.icon"
-        class="-mt-[2px] shrink-0 align-middle"
-        :icon="node.icon"
-        :fill="active ? 'fill-primary-content' : 'fill-base-content'"
-      /><span
-        v-if="active"
-        class="text-primary-content"
-        >{{ node.name }}</span
-      ><span
-        v-else
-        class="text-base-content"
-        >{{ node.name }}</span
-      >
+        <span
+          v-if="order"
+          class="text-base-content/40 mr-1 text-xs tabular-nums"
+          >{{ order }}.</span
+        >
+        <ProxyIcon
+          v-if="node?.icon"
+          class="-mt-[2px] shrink-0 align-middle"
+          :icon="node.icon"
+          :fill="active ? 'fill-primary-content' : 'fill-base-content'"
+        /><span
+          v-if="active"
+          class="text-primary-content"
+          >{{ node.name }}</span
+        ><span
+          v-else
+          class="text-base-content"
+          >{{ node.name }}</span
+        >
+      </div>
+      <InformationCircleIcon
+        v-if="proxyTip"
+        class="mt-0.5 size-3.5 shrink-0"
+        :class="active ? 'text-primary-content/75' : 'text-base-content/50'"
+        aria-hidden="true"
+      />
     </div>
 
     <div class="flex h-4 w-full items-center justify-between">
@@ -49,6 +59,8 @@
 
 <script setup lang="ts">
 import { smartWeightsMap } from '@/assembly/proxies'
+import { useTooltip } from '@/composables/use-tooltip'
+import { buildProxyTipContent, getProxyGroupTip } from '@/config/proxy-group-tips'
 import { PROXY_CARD_SIZE, PROXY_SORT_TYPE } from '@/constant'
 import { checkTruncation } from '@/helper/tooltip'
 import {
@@ -59,12 +71,14 @@ import {
 import { proxyLatencyTest } from '@/assembly/proxies'
 import { getIPv6ByName, getTestUrl, proxyMap } from '@/assembly/proxies'
 import { IPv6test, proxyCardSize, proxySortType, truncateProxyName } from '@/store/settings'
+import { InformationCircleIcon } from '@heroicons/vue/24/outline'
 import { computed, inject, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LatencyTag from './LatencyTag.vue'
 import ProxyIcon from './ProxyIcon.vue'
 
 const { t } = useI18n()
+const { showTip } = useTooltip()
 const props = defineProps<{
   name: string
   active?: boolean
@@ -73,7 +87,26 @@ const props = defineProps<{
 }>()
 
 const node = computed(() => proxyMap.value[props.name])
+const proxyTip = computed(() => getProxyGroupTip(props.name))
+const nameRef = ref<HTMLElement | null>(null)
 const isLatencyTesting = ref(false)
+
+const handleCardMouseEnter = (e: Event) => {
+  if (!proxyTip.value) return
+
+  const isTruncated = nameRef.value ? nameRef.value.scrollWidth > nameRef.value.clientWidth : false
+  showTip(e, buildProxyTipContent(proxyTip.value, isTruncated ? node.value?.name : undefined), {
+    delay: [200, 0],
+    trigger: 'mouseenter',
+    touch: ['hold', 500],
+    maxWidth: 260,
+  })
+}
+
+const handleNameMouseEnter = (e: Event) => {
+  if (proxyTip.value) return
+  checkTruncation(e)
+}
 const typeFormatter = (type: string) => {
   type = type.toLowerCase()
   type = type.replace('shadowsocks', 'ss')

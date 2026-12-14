@@ -1,6 +1,27 @@
-import tippy, { type Instance, type Props } from 'tippy.js'
+import tippy, { type Instance, type Plugin, type Props } from 'tippy.js'
 
 tippy([])
+
+const hideOnEsc: Plugin = {
+  name: 'hideOnEsc',
+  defaultValue: true,
+  fn({ hide }) {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        hide()
+      }
+    }
+
+    return {
+      onShow() {
+        document.addEventListener('keydown', onKeyDown)
+      },
+      onHide() {
+        document.removeEventListener('keydown', onKeyDown)
+      },
+    }
+  },
+}
 
 let appContent: HTMLElement
 let tippyInstance: Instance | null = null
@@ -24,6 +45,7 @@ export const useTooltip = () => {
       appendTo: appContent,
       allowHTML: true,
       showOnCreate: true,
+      plugins: [hideOnEsc],
       onHidden: () => {
         tippyInstance?.destroy()
         tippyInstance = null

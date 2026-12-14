@@ -56,6 +56,7 @@
 import { NOT_CONNECTED, PROXY_PREVIEW_TYPE } from '@/constant'
 import { getColorForLatency } from '@/helper'
 import { useTooltip } from '@/composables/use-tooltip'
+import { getProxyGroupTip } from '@/config/proxy-group-tips'
 import { latencyMapOf } from '@/assembly/proxies'
 import { lowLatency, mediumLatency, proxyPreviewType } from '@/store/settings'
 import { useElementSize } from '@vueuse/core'
@@ -76,22 +77,35 @@ const widthEnough = computed(() => {
 })
 
 const makeTippy = (e: Event, node: { name: string; latency: number }) => {
-  const tag = document.createElement('div')
+  const wrapper = document.createElement('div')
+  wrapper.classList.add('flex', 'flex-col', 'gap-1')
+
+  const header = document.createElement('div')
   const name = document.createElement('div')
 
   name.textContent = node.name
-  tag.append(name)
+  header.append(name)
 
   if (node.latency !== NOT_CONNECTED) {
     const latency = document.createElement('div')
 
     latency.textContent = `${node.latency}ms`
     latency.classList.add(getColorForLatency(node.latency))
-    tag.append(latency)
+    header.append(latency)
   }
 
-  tag.classList.add('flex', 'items-center', 'gap-2')
-  showTip(e, tag)
+  header.classList.add('flex', 'items-center', 'gap-2')
+  wrapper.append(header)
+
+  const tip = getProxyGroupTip(node.name)
+  if (tip) {
+    const tipEl = document.createElement('div')
+    tipEl.textContent = tip
+    tipEl.classList.add('text-xs', 'opacity-80')
+    wrapper.append(tipEl)
+  }
+
+  showTip(e, wrapper, tip ? { maxWidth: 260 } : undefined)
 }
 
 const getPreviewWidth = (count: number) => {

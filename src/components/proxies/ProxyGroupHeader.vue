@@ -1,11 +1,21 @@
 <template>
   <div class="relative flex w-full items-center gap-2.5 overflow-hidden">
-    <ProxyName
-      :name="name"
-      :icon-size="proxyGroupIconSize"
-      :icon-margin="proxyGroupIconMargin"
-      class="text-base-content"
-    />
+    <div
+      class="flex shrink-0 items-center gap-1"
+      @mouseenter="showGroupTip"
+    >
+      <ProxyName
+        :name="name"
+        :icon-size="proxyGroupIconSize"
+        :icon-margin="proxyGroupIconMargin"
+        class="text-base-content"
+      />
+      <InformationCircleIcon
+        v-if="groupTip"
+        class="text-base-content/50 size-4 shrink-0"
+        aria-hidden="true"
+      />
+    </div>
     <span
       class="text-base-content/40 min-w-0 flex-1 truncate text-[11px] tracking-wider uppercase tabular-nums"
       @mouseenter="checkTruncation"
@@ -45,9 +55,11 @@ import { getDownloadSpeedByProxyGroup } from '@/helper/proxy-group-traffic'
 import { isHiddenGroup } from '@/helper'
 import { checkTruncation } from '@/helper/tooltip'
 import { useTooltip } from '@/composables/use-tooltip'
+import { buildProxyTipContent, getProxyGroupTip } from '@/config/proxy-group-tips'
 import { prettyBytesHelper } from '@/helper/utils'
 import { proxyMap } from '@/assembly/proxies'
 import { manageHiddenGroup, proxyGroupIconMargin, proxyGroupIconSize } from '@/store/settings'
+import { InformationCircleIcon } from '@heroicons/vue/24/outline'
 import { twMerge } from 'tailwind-merge'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -71,6 +83,18 @@ const { t } = useI18n()
 const { getShortcutKey } = useKeyboardShortcuts()
 const { showTip } = useTooltip()
 const proxyGroup = computed(() => proxyMap.value[props.name])
+const groupTip = computed(() => getProxyGroupTip(props.name))
+
+const showGroupTip = (e: Event) => {
+  if (!groupTip.value) return
+
+  showTip(e, buildProxyTipContent(groupTip.value), {
+    delay: [200, 0],
+    trigger: 'mouseenter',
+    touch: ['hold', 500],
+    maxWidth: 260,
+  })
+}
 
 const downloadTotal = computed(() => getDownloadSpeedByProxyGroup(props.name))
 
