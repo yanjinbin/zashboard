@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.33.0](https://github.com/yanjinbin/zashboard/compare/v4.32.0...v4.33.0) (2026-12-14)
+
+
+### Features
+
+* **proxies:** add one-click reset proxy groups to default first node ([3347ef8](https://github.com/yanjinbin/zashboard/commit/3347ef814fce94c3d2b825064b5de9a1026dc242))
+
 ## [4.32.0](https://github.com/yanjinbin/zashboard/compare/v4.31.0...v4.32.0) (2026-12-14)
 
 
