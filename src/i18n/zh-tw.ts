@@ -725,6 +725,10 @@ const zhTW: LANG_MESSAGE = {
   resetProxyGroupsSuccess: '已將所有代理組選擇重設為預設第 1 個',
   resetProxyGroupsSuccessShort: '已重設代理組',
   resetProxyGroupsUnavailable: '僅 Clash / mihomo 後端支援一鍵重設代理組',
+  monitor: '節點探針',
+  monitorOpenExternal: '新視窗開啟',
+  monitorRefresh: '重新整理探針',
+  monitorUrl: '探針位址',
 }
 
 export default zhTW

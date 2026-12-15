@@ -744,6 +744,10 @@ const ru: LANG_MESSAGE = {
   resetProxyGroupsSuccess: 'Выбор всех прокси-групп сброшен на 1-й узел по умолчанию',
   resetProxyGroupsSuccessShort: 'Группы сброшены',
   resetProxyGroupsUnavailable: 'Сброс прокси-групп доступен только для бэкенда Clash/mihomo',
+  monitor: 'Мониторинг',
+  monitorOpenExternal: 'Открыть в новой вкладке',
+  monitorRefresh: 'Обновить',
+  monitorUrl: 'URL мониторинга',
 }
 
 export default ru

@@ -291,6 +291,7 @@ const SIDEBAR_NAV_TIPS: Partial<Record<ROUTE_NAME, string>> = {
   [ROUTE_NAME.rules]: '查看分流规则与规则集命中次数，核对域名匹配',
   [ROUTE_NAME.shlii]: '查看 Shlii 自建实例状态、已用流量与到期时间',
   [ROUTE_NAME.vpsTaxi]: '查看 VPS.Taxi 美西主力机本周期流量、每日明细与续费时间',
+  [ROUTE_NAME.monitor]: '查看自建服务器实时监控、三网延迟与流量探针',
   [ROUTE_NAME.settings]: '配置面板外观、内核参数、后端切换与版本升级',
 }
 

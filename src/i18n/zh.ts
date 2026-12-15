@@ -725,6 +725,10 @@ const zh: LANG_MESSAGE = {
   resetProxyGroupsSuccess: '已将所有代理组选择重置为默认第 1 个',
   resetProxyGroupsSuccessShort: '已重置代理组',
   resetProxyGroupsUnavailable: '仅 Clash / mihomo 后端支持一键重置代理组',
+  monitor: '节点探针',
+  monitorOpenExternal: '新窗口打开',
+  monitorRefresh: '刷新探针',
+  monitorUrl: '探针地址',
 }
 
 export default zh

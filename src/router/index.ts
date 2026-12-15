@@ -2,6 +2,7 @@ import { ROUTE_NAME } from '@/constant'
 import { resolvePageTransition } from '@/helper/page-transition'
 import { getLabelFromBackend } from '@/helper/utils'
 import { i18n } from '@/i18n'
+import MonitorPage from '@/modules/monitor/MonitorPage.vue'
 import ShliiPage from '@/modules/shlii/ShliiPage.vue'
 import VpsTaxiPage from '@/modules/vps-taxi/VpsTaxiPage.vue'
 import { language } from '@/store/settings'
@@ -53,6 +54,11 @@ const childrenRouter = [
     path: 'vps-taxi',
     name: ROUTE_NAME.vpsTaxi,
     component: VpsTaxiPage,
+  },
+  {
+    path: 'monitor',
+    name: ROUTE_NAME.monitor,
+    component: MonitorPage,
   },
   {
     path: 'settings',

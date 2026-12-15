@@ -1,5 +1,6 @@
 import {
   ArrowsRightLeftIcon,
+  ChartBarSquareIcon,
   CloudIcon,
   Cog6ToothIcon,
   CubeTransparentIcon,
@@ -255,6 +256,7 @@ export enum ROUTE_NAME {
   rules = 'rules',
   shlii = 'shlii',
   vpsTaxi = 'vpsTaxi',
+  monitor = 'monitor',
   settings = 'settings',
   setup = 'setup',
 }
@@ -266,6 +268,7 @@ export const ROUTE_ICON_MAP = {
   [ROUTE_NAME.rules]: SwatchIcon,
   [ROUTE_NAME.shlii]: ServerStackIcon,
   [ROUTE_NAME.vpsTaxi]: CloudIcon,
+  [ROUTE_NAME.monitor]: ChartBarSquareIcon,
   [ROUTE_NAME.logs]: DocumentTextIcon,
   [ROUTE_NAME.settings]: Cog6ToothIcon,
   [ROUTE_NAME.setup]: CubeTransparentIcon,

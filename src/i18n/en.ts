@@ -741,6 +741,10 @@ const en = {
   resetProxyGroupsSuccess: 'All proxy groups reset to their 1st default node',
   resetProxyGroupsSuccessShort: 'Proxy groups reset',
   resetProxyGroupsUnavailable: 'Reset proxy groups is only available on Clash/mihomo backends',
+  monitor: 'Monitor',
+  monitorOpenExternal: 'Open in new tab',
+  monitorRefresh: 'Refresh monitor',
+  monitorUrl: 'Monitor URL',
 }
 
 export type LANG_MESSAGE = typeof en
