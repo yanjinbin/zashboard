@@ -342,6 +342,16 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         label: 'numberOfChartsInSidebar',
         section: 'settingsSectionDesktopSidebar',
       },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.hideShliiInSidebar`,
+        label: 'hideShliiInSidebar',
+        section: 'settingsSectionDesktopSidebar',
+      },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.hideVpsTaxiInSidebar`,
+        label: 'hideVpsTaxiInSidebar',
+        section: 'settingsSectionDesktopSidebar',
+      },
     ],
   },
   {

@@ -748,6 +748,8 @@ const ru: LANG_MESSAGE = {
   monitorOpenExternal: 'Открыть в новой вкладке',
   monitorRefresh: 'Обновить',
   monitorUrl: 'URL мониторинга',
+  hideShliiInSidebar: 'Скрыть Shlii на боковой панели',
+  hideVpsTaxiInSidebar: 'Скрыть VPS.Taxi на боковой панели',
 }
 
 export default ru

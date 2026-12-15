@@ -6,6 +6,8 @@ import { hiddenGroupMap } from '@/store/proxies'
 import {
   customCSS,
   customThemes,
+  hideShliiInSidebar,
+  hideVpsTaxiInSidebar,
   lowLatency,
   mediumLatency,
   proxyChainDirection,
@@ -96,6 +98,8 @@ export const renderRoutes = computed(() =>
   Object.values(ROUTE_NAME).filter((r) => {
     if (r === ROUTE_NAME.setup) return false
     if (!splitOverviewPage.value && r === ROUTE_NAME.overview) return false
+    if (hideShliiInSidebar.value && r === ROUTE_NAME.shlii) return false
+    if (hideVpsTaxiInSidebar.value && r === ROUTE_NAME.vpsTaxi) return false
     return true
   }),
 )

@@ -729,6 +729,8 @@ const zhTW: LANG_MESSAGE = {
   monitorOpenExternal: '新視窗開啟',
   monitorRefresh: '重新整理探針',
   monitorUrl: '探針位址',
+  hideShliiInSidebar: '側邊欄隱藏 Shlii',
+  hideVpsTaxiInSidebar: '側邊欄隱藏 VPS.Taxi',
 }
 
 export default zhTW

@@ -103,6 +103,22 @@
             :options="[0, 1, 2, 3].map((value) => ({ value, label: String(value) }))"
           />
         </SettingItem>
+        <SettingItem :setting-key="k.hideShliiInSidebar">
+          <div class="setting-item-label">{{ $t('hideShliiInSidebar') }}</div>
+          <input
+            v-model="hideShliiInSidebar"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
+        <SettingItem :setting-key="k.hideVpsTaxiInSidebar">
+          <div class="setting-item-label">{{ $t('hideVpsTaxiInSidebar') }}</div>
+          <input
+            v-model="hideVpsTaxiInSidebar"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
       </div>
     </template>
   </div>
@@ -118,6 +134,8 @@ import { isMiddleScreen } from '@/helper/utils'
 import {
   autoConnectionCheck,
   autoIPCheck,
+  hideShliiInSidebar,
+  hideVpsTaxiInSidebar,
   numberOfChartsInSidebar,
   overviewCardOrder,
   showDownloadSpeed,
@@ -136,6 +154,8 @@ const isVisibleIPCheck = useIsSettingVisible(k.autoIPCheckWhenStart)
 const isVisibleConnectionCheck = useIsSettingVisible(k.autoConnectionCheckWhenStart)
 const isVisibleSidebarStatistics = useIsSettingVisible(k.showStatisticsWhenSidebarCollapsed)
 const isVisibleSidebarCharts = useIsSettingVisible(k.numberOfChartsInSidebar)
+const isVisibleHideShlii = useIsSettingVisible(k.hideShliiInSidebar)
+const isVisibleHideVpsTaxi = useIsSettingVisible(k.hideVpsTaxiInSidebar)
 
 const showOverviewStatistics = computed({
   get: () =>
@@ -155,6 +175,9 @@ const hasVisibleStartupChecks = computed(
   () => isVisibleIPCheck.value || isVisibleConnectionCheck.value,
 )
 const hasVisibleDesktopSidebar = computed(
-  () => !isMiddleScreen.value && (isVisibleSidebarStatistics.value || isVisibleSidebarCharts.value),
+  () =>
+    (!isMiddleScreen.value && (isVisibleSidebarStatistics.value || isVisibleSidebarCharts.value)) ||
+    isVisibleHideShlii.value ||
+    isVisibleHideVpsTaxi.value,
 )
 </script>

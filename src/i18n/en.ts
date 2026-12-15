@@ -745,6 +745,8 @@ const en = {
   monitorOpenExternal: 'Open in new tab',
   monitorRefresh: 'Refresh monitor',
   monitorUrl: 'Monitor URL',
+  hideShliiInSidebar: 'Hide Shlii in sidebar',
+  hideVpsTaxiInSidebar: 'Hide VPS.Taxi in sidebar',
 }
 
 export type LANG_MESSAGE = typeof en

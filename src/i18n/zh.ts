@@ -729,6 +729,8 @@ const zh: LANG_MESSAGE = {
   monitorOpenExternal: '新窗口打开',
   monitorRefresh: '刷新探针',
   monitorUrl: '探针地址',
+  hideShliiInSidebar: '侧边栏隐藏 Shlii',
+  hideVpsTaxiInSidebar: '侧边栏隐藏 VPS.Taxi',
 }
 
 export default zh
