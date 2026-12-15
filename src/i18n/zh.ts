@@ -731,6 +731,7 @@ const zh: LANG_MESSAGE = {
   monitorUrl: '探针地址',
   hideShliiInSidebar: '侧边栏隐藏 Shlii',
   hideVpsTaxiInSidebar: '侧边栏隐藏 VPS.Taxi',
+  hideMonitorInSidebar: '侧边栏隐藏节点探针',
 }
 
 export default zh

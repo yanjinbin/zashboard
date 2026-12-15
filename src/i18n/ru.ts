@@ -750,6 +750,7 @@ const ru: LANG_MESSAGE = {
   monitorUrl: 'URL мониторинга',
   hideShliiInSidebar: 'Скрыть Shlii на боковой панели',
   hideVpsTaxiInSidebar: 'Скрыть VPS.Taxi на боковой панели',
+  hideMonitorInSidebar: 'Скрыть мониторинг на боковой панели',
 }
 
 export default ru

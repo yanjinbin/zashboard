@@ -747,6 +747,7 @@ const en = {
   monitorUrl: 'Monitor URL',
   hideShliiInSidebar: 'Hide Shlii in sidebar',
   hideVpsTaxiInSidebar: 'Hide VPS.Taxi in sidebar',
+  hideMonitorInSidebar: 'Hide Monitor in sidebar',
 }
 
 export type LANG_MESSAGE = typeof en

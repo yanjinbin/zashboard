@@ -352,6 +352,11 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         label: 'hideVpsTaxiInSidebar',
         section: 'settingsSectionDesktopSidebar',
       },
+      {
+        key: `${SETTINGS_MENU_KEY.overview}.hideMonitorInSidebar`,
+        label: 'hideMonitorInSidebar',
+        section: 'settingsSectionDesktopSidebar',
+      },
     ],
   },
   {

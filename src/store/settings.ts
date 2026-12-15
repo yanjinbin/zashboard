@@ -212,6 +212,7 @@ export const keyboardShortcuts = useStorage<Record<string, string>>('config/keyb
 export const splitOverviewPage = useStorage('config/split-overview-page', true)
 export const hideShliiInSidebar = useStorage('config/hide-shlii-in-sidebar', false)
 export const hideVpsTaxiInSidebar = useStorage('config/hide-vps-taxi-in-sidebar', false)
+export const hideMonitorInSidebar = useStorage('config/hide-monitor-in-sidebar', false)
 export const autoIPCheck = useStorage('config/auto-ip-check', true)
 export const ipCheckPrimaryAPI = useStorage<IP_INFO_API>(
   'config/ip-check-primary-api',

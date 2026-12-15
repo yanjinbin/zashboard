@@ -119,6 +119,14 @@
             type="checkbox"
           />
         </SettingItem>
+        <SettingItem :setting-key="k.hideMonitorInSidebar">
+          <div class="setting-item-label">{{ $t('hideMonitorInSidebar') }}</div>
+          <input
+            v-model="hideMonitorInSidebar"
+            class="toggle"
+            type="checkbox"
+          />
+        </SettingItem>
       </div>
     </template>
   </div>
@@ -134,6 +142,7 @@ import { isMiddleScreen } from '@/helper/utils'
 import {
   autoConnectionCheck,
   autoIPCheck,
+  hideMonitorInSidebar,
   hideShliiInSidebar,
   hideVpsTaxiInSidebar,
   numberOfChartsInSidebar,
@@ -156,6 +165,7 @@ const isVisibleSidebarStatistics = useIsSettingVisible(k.showStatisticsWhenSideb
 const isVisibleSidebarCharts = useIsSettingVisible(k.numberOfChartsInSidebar)
 const isVisibleHideShlii = useIsSettingVisible(k.hideShliiInSidebar)
 const isVisibleHideVpsTaxi = useIsSettingVisible(k.hideVpsTaxiInSidebar)
+const isVisibleHideMonitor = useIsSettingVisible(k.hideMonitorInSidebar)
 
 const showOverviewStatistics = computed({
   get: () =>
@@ -178,6 +188,7 @@ const hasVisibleDesktopSidebar = computed(
   () =>
     (!isMiddleScreen.value && (isVisibleSidebarStatistics.value || isVisibleSidebarCharts.value)) ||
     isVisibleHideShlii.value ||
-    isVisibleHideVpsTaxi.value,
+    isVisibleHideVpsTaxi.value ||
+    isVisibleHideMonitor.value,
 )
 </script>

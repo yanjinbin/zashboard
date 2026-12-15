@@ -731,6 +731,7 @@ const zhTW: LANG_MESSAGE = {
   monitorUrl: '探針位址',
   hideShliiInSidebar: '側邊欄隱藏 Shlii',
   hideVpsTaxiInSidebar: '側邊欄隱藏 VPS.Taxi',
+  hideMonitorInSidebar: '側邊欄隱藏節點探針',
 }
 
 export default zhTW
