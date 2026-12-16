@@ -30,7 +30,7 @@ import { backgroundImage } from './helper/indexeddb'
 import { initNotification } from './helper/notification'
 import { getBackendFromUrl } from './helper/utils'
 import { emoji, font, theme } from './store/settings'
-import { backendList, setActiveBackend } from './store/setup'
+import { addBackend, backendList, setActiveBackend, updateBackend } from './store/setup'
 import type { Backend } from './types'
 
 const app = ref<HTMLElement>()
@@ -88,17 +88,45 @@ const isSameBackend = (b1: Omit<Backend, 'uuid' | 'type'>, b2: Omit<Backend, 'uu
   )
 }
 
+const isSameBackendEndpoint = (
+  b1: Omit<Backend, 'uuid' | 'type'>,
+  b2: Omit<Backend, 'uuid' | 'type'>,
+) => {
+  return (
+    b1.host === b2.host &&
+    b1.port === b2.port &&
+    b1.protocol === b2.protocol &&
+    b1.secondaryPath === b2.secondaryPath
+  )
+}
+
 const autoSwitchToURLBackendIfExists = () => {
   const backend = getBackendFromUrl()
 
-  if (backend) {
-    for (const b of backendList.value) {
-      if (isSameBackend(b, backend)) {
-        setActiveBackend(b.uuid)
-        return
-      }
+  if (!backend || backendList.value.length === 0) {
+    return
+  }
+
+  for (const b of backendList.value) {
+    if (isSameBackend(b, backend)) {
+      setActiveBackend(b.uuid)
+      return
     }
   }
+
+  const sameEndpoint = backendList.value.find((b) => isSameBackendEndpoint(b, backend))
+
+  if (sameEndpoint) {
+    updateBackend(sameEndpoint.uuid, {
+      ...sameEndpoint,
+      ...backend,
+      label: backend.label || sameEndpoint.label,
+    })
+    setActiveBackend(sameEndpoint.uuid)
+    return
+  }
+
+  addBackend(backend)
 }
 
 autoSwitchToURLBackendIfExists()
