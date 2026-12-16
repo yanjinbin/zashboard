@@ -5,6 +5,14 @@ export interface ProxyGroupTipRule {
 
 export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   {
+    match: /港新日高可用/,
+    tip: '主力高可用池：按「🇭🇰 BAGE-4TB → ⚡ 移动专线CMIN2 → 🇭🇰 移动快乐CMI → ✈️ 机场·新日备用」自动故障转移，同时作为 AI 逃生通道与家宽前置中继',
+  },
+  {
+    match: /BAGE-4TB/i,
+    tip: '香港 4TB 大流量移动快乐主力（双栈四协议），日常浏览、流媒体与大流量下载首选',
+  },
+  {
     match: /移动专线\s*CMIN2|CMIN2\s*移动专线/i,
     tip: '开通 IPv6 的中国移动宽带用户专享',
   },
@@ -13,12 +21,12 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
     tip: '选一个加州周边城市，作为你的 Claude 账号注册节点',
   },
   {
-    match: /AI\s*备用线路/i,
-    tip: '通过香港中继，稳定性好',
+    match: /AI\s*(?:稳定逃生通道|备用线路)/i,
+    tip: '经「🚀 港新日高可用」中继落地加州洛杉矶，晚高峰直连抖动时切换，出口 IP 不变',
   },
   {
-    match: /新日节点/,
-    tip: '电信移动联通用户通吃节点',
+    match: /机场·?新日备用|新日节点/,
+    tip: '电信移动联通三网通吃的新加坡 / 日本机场节点，作港线兜底与大流量备选',
   },
   {
     match: /Apple\s*更新/i,
@@ -41,8 +49,8 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
     tip: '香港移动快乐线路自动测速选优（URL-Test），延迟优先',
   },
   {
-    match: /^(?:🚕\s*)?taxi$/i,
-    tip: '三网优化美西落地（vps.taxi），AI 默认主力，IPv4 / IPv6 自动切换',
+    match: /^(?:🚕\s*)?(?:taxi|加州洛杉矶)$/i,
+    tip: '三网优化美西落地（加州洛杉矶 / vps.taxi），AI 默认主力，IPv4 / IPv6 自动切换',
   },
   {
     match: /^taxi-la-ipv4$/i,
@@ -58,7 +66,7 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /AI晚高峰备用组.*中继/i,
-    tip: '为「🛟 AI 备用线路」自动优选香港 / 日本 / 新加坡中继入口',
+    tip: '为「🛟 AI稳定逃生通道」自动优选香港 / 日本 / 新加坡中继入口',
   },
   {
     match: /低倍率节点/,
@@ -82,19 +90,19 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /节点选择/,
-    tip: '海外兜底、Telegram 与加密 DNS 出口，默认选第一项即可',
+    tip: '海外兜底、Telegram 与加密 DNS 出口，默认走「🚀 港新日高可用」即可',
   },
   {
     match: /油管/,
-    tip: 'YouTube、Spotify、Apple TV 与 X 媒体；晚高峰优先美港故障转移或 CMIN2',
+    tip: 'YouTube、Spotify、Apple TV 与 X 媒体；默认走「🚀 港新日高可用」（BAGE-4TB 优先，自动回退 CMIN2 / 1TB / 新日）',
   },
   {
     match: /^(?:Claude|Antigravity|OpenAI)专用$/i,
-    tip: '默认走 taxi；电信/联通晚高峰掉线可切「🛟 AI 备用线路」，出口 IP 不变',
+    tip: '默认走「🚕 加州洛杉矶」；电信/联通晚高峰掉线可切「🛟 AI稳定逃生通道」，出口 IP 不变',
   },
   {
     match: /大流量下载/,
-    tip: '开发者大文件下载分流，默认走 0.1 倍低倍率节点省流量',
+    tip: '开发者大文件下载分流，默认优先走「🇭🇰 BAGE-4TB」（4TB 大流量），其次切「✈️ 机场·新日备用」',
   },
   {
     match: /Apple\s*服务/i,
@@ -102,15 +110,15 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /社交媒体/,
-    tip: 'X、TikTok、LinkedIn 分流，需特定地区或更高纯净度可切家宽 / 国家地区',
+    tip: 'X、TikTok、LinkedIn 分流，默认走「🚀 港新日高可用」，需特定地区或更高纯净度可切家宽 / 全球地区',
   },
   {
     match: /Google\s*搜索/i,
-    tip: 'Google 搜索与泛域名流量，默认跟随油管组',
+    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切换 CMIN2 或加州洛杉矶',
   },
   {
-    match: /国家地区选择/,
-    tip: '按国家 / 地区手动指定出口，适合有区域限制的网站、流媒体或注册服务',
+    match: /全球地区|国家地区选择/,
+    tip: '按国家 / 地区手动搜索并指定出口，适合有区域限制的网站、流媒体或注册服务',
   },
   {
     match: /^(?:♻️\s*)?自动选择$/,

@@ -68,16 +68,17 @@
                 >即是最优化配置，一般无需手动切换。
               </p>
               <p class="pb-3">
-                2. 📺 油管组：晚高峰(6点～11点)优先选<span class="accent"
-                  >「🇺🇸🇭🇰 美港节点-故障转移」</span
-                >或<span class="accent">「⚡ 移动专线CMIN2」</span>；💡
-                <span class="accent">低倍率节点（0.1 倍）</span>建议白天、非晚高峰使用。
+                2. 📺 油管组：默认选<span class="accent">「🚀 港新日高可用」</span>（BAGE-4TB
+                优先，自动容灾回退 CMIN2 / 1TB / 新日）；晚高峰(6点～11点)也可直接锁定<span
+                  class="accent"
+                  >「⚡ 移动专线CMIN2」</span
+                >。
               </p>
               <p class="pb-3">
                 3. 电信 / 联通宽带用户：晚高峰(6点～11点) AI
                 专用节点不稳定或频繁掉线时，可切换到<span class="relay-name"
-                  >「🛟 AI 备用线路」</span
-                >。落地节点与出口 IP 不变，仅增加优化中继作为 relay，链路更稳定。
+                  >「🛟 AI稳定逃生通道」</span
+                >。落地节点与出口 IP 不变，经「🚀 港新日高可用」中继转发，链路更稳定。
               </p>
               <p class="pb-3">
                 4. 宽带与 IPv6：本订阅已针对<span class="accent">移动宽带</span
