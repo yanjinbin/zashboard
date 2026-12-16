@@ -2,6 +2,20 @@
 
 # Changelog
 
+## [4.34.0](https://github.com/yanjinbin/zashboard/compare/v4.33.0...v4.34.0) (2026-12-16)
+
+
+### Features
+
+* **monitor:** embed CF-Server-Monitor page in sidebar ([e10f91d](https://github.com/yanjinbin/zashboard/commit/e10f91d91c713a74cb53c2cfa9fdad43a3a56806))
+* **sidebar:** add toggle to hide Monitor entry ([32b78c5](https://github.com/yanjinbin/zashboard/commit/32b78c59bfe24f9957ada0c261dbe627f1cb7e63))
+* **sidebar:** add toggles to hide Shlii and VPS.Taxi entries ([eb93983](https://github.com/yanjinbin/zashboard/commit/eb9398348e6c5ad9b791592b1f7735c505e00fcd))
+
+
+### Bug Fixes
+
+* **setup:** update existing backend when URL parameters change ([065df37](https://github.com/yanjinbin/zashboard/commit/065df37750571dd40988eff52152f76b27b036df))
+
 ## [4.33.0](https://github.com/yanjinbin/zashboard/compare/v4.32.0...v4.33.0) (2026-12-14)
 
 
