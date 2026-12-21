@@ -6,15 +6,23 @@ export interface ProxyGroupTipRule {
 export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   {
     match: /港新日高可用/,
-    tip: '主力高可用池：按「🇭🇰 BAGE-4TB → ⚡ 移动专线CMIN2 → 🇭🇰 移动快乐CMI → ✈️ 机场·新日备用」自动故障转移，同时作为 AI 逃生通道与家宽前置中继',
+    tip: '主力高可用池：按「🇭🇰 v6vps-hk-cmin2-移动顶尖 → 🇯🇵 Taxi-东京软银 → 🇯🇵 Skyline 东京 → ✈️ 机场·新日备用」自动故障转移；移动端（iOS/Android）会额外优先「🇭🇰 CMIN2移动专线-IPV4」，同时作为 AI 逃生通道与家宽前置中继',
   },
   {
-    match: /BAGE-4TB/i,
-    tip: '香港 4TB 大流量移动快乐主力（双栈四协议），日常浏览、流媒体与大流量下载首选',
+    match: /CMIN2移动专线-IPV4|PEER1237/i,
+    tip: '移动端专用港线（香港移动 CMIN2，Hy2 / TUIC），只在移动端订阅中自动排在「🚀 港新日高可用」第一位',
   },
   {
-    match: /移动专线\s*CMIN2|CMIN2\s*移动专线/i,
-    tip: '开通 IPv6 的中国移动宽带用户专享',
+    match: /v6vps-hk-cmin2|v6vps/i,
+    tip: '香港 v6vps 1/2 号机合并高可用池（3TB 流量，纯 IPv6 全三网 CMIN2，移动直连 43ms 零丢包），「🚀 港新日高可用」与「📥 大流量下载」首选，需开启 IPv6',
+  },
+  {
+    match: /Taxi-?东京软银/i,
+    tip: '日本东京软银直连（vps.taxi，2TB 流量，纯 IPv4，移动 38ms / 单流 232M，AI 与日区流媒体全原生解锁）',
+  },
+  {
+    match: /Skyline\s*东京/i,
+    tip: '日本东京双栈落地（2TB 流量，IPv6 走 HE 回程，双栈 AI 与日区流媒体原生解锁），作日本备选出口',
   },
   {
     match: /AI\s*美西家宽注册节点/i,
@@ -26,55 +34,23 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /机场·?新日备用|新日节点/,
-    tip: '电信移动联通三网通吃的新加坡 / 日本机场节点，作港线兜底与大流量备选',
+    tip: '电信移动联通三网通吃的新加坡 / 日本机场节点，作港日自建兜底备选',
   },
   {
     match: /Apple\s*更新/i,
     tip: '想不要升级 iPhone 系统，选 REJECT',
   },
   {
-    match: /美港节点-故障转移/,
-    tip: '主力推荐：香港移动快乐线路自动容灾，晚高峰（18:00–23:00）优先选',
-  },
-  {
-    match: /美港节点-手动/,
-    tip: '手动挑选香港移动快乐的具体协议节点（Hy2 / TUIC / AnyTLS / IPv6）',
-  },
-  {
-    match: /美港台组/,
-    tip: '合并港美台多条自建线路自动测速选优，节点池更广',
-  },
-  {
-    match: /美港节点$/,
-    tip: '香港移动快乐线路自动测速选优（URL-Test），延迟优先',
-  },
-  {
     match: /^(?:🚕\s*)?(?:taxi|加州洛杉矶)$/i,
-    tip: '三网优化美西落地（加州洛杉矶 / vps.taxi），AI 默认主力，IPv4 / IPv6 自动切换',
+    tip: '三网优化美西落地（加州洛杉矶 / vps.taxi，9929 + CMIN2），AI 默认主力，IPv4 / IPv6 自动切换',
   },
   {
     match: /^taxi-la-ipv4$/i,
-    tip: '美西 taxi IPv4 协议故障转移（VLESS → AnyTLS → Hysteria2 → TUIC）',
+    tip: '美西 taxi IPv4 协议故障转移（AnyTLS → Hysteria2 → TUIC）',
   },
   {
     match: /^taxi-la-ipv6$/i,
     tip: '美西 taxi IPv6 协议故障转移，适合已开通 IPv6 的宽带',
-  },
-  {
-    match: /AI家宽-中继优选/i,
-    tip: '为美西家宽落地自动优选美/港/日/新中继入口，一般无需手动调整',
-  },
-  {
-    match: /AI晚高峰备用组.*中继/i,
-    tip: '为「🛟 AI稳定逃生通道」自动优选香港 / 日本 / 新加坡中继入口',
-  },
-  {
-    match: /低倍率节点/,
-    tip: '0.1 倍流量消耗，适合白天或非晚高峰看视频与下载',
-  },
-  {
-    match: /移动快乐\s*CMI/i,
-    tip: '香港 1TB 移动快乐 CMI 线路，中国移动宽带直连友好',
   },
   {
     match: /家宽代理/,
@@ -85,24 +61,28 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
     tip: '加州多城市家宽落地（经中继优选），适合美区账号注册与防风控',
   },
   {
-    match: /PEER739-不续费/i,
-    tip: '临时补充线路（到期不续费），仅作备用',
-  },
-  {
     match: /节点选择/,
-    tip: '海外兜底、Telegram 与加密 DNS 出口，默认走「🚀 港新日高可用」即可',
+    tip: '海外兜底、Telegram 与加密 DNS 出口，默认走「🚀 港新日高可用」；也可直切「🇯🇵 Taxi-东京软银」「🇭🇰 v6vps-hk-cmin2-移动顶尖」或「✈️ 机场·新日备用」',
   },
   {
     match: /油管/,
-    tip: 'YouTube、Spotify、Apple TV 与 X 媒体；默认走「🚀 港新日高可用」（BAGE-4TB 优先，自动回退 CMIN2 / 1TB / 新日）',
+    tip: 'YouTube、Spotify、Apple TV 与 X 媒体；默认走「🚀 港新日高可用」，也可直选「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Skyline 东京」「🇯🇵 Taxi-东京软银」',
   },
   {
-    match: /^(?:Claude|Antigravity|OpenAI)专用$/i,
-    tip: '默认走「🚕 加州洛杉矶」；电信/联通晚高峰掉线可切「🛟 AI稳定逃生通道」，出口 IP 不变',
+    match: /^Claude专用$/i,
+    tip: '默认走「🚕 加州洛杉矶」；晚高峰抖动切「🛟 AI稳定逃生通道」（出口 IP 不变），账号注册切「🏡 AI美西家宽注册节点」',
+  },
+  {
+    match: /^OpenAI专用$/i,
+    tip: '默认走「🚕 加州洛杉矶」；晚高峰切「🛟 AI稳定逃生通道」，也可切「🏠 家宽代理」或日区原生「🇯🇵 Taxi-东京软银」',
+  },
+  {
+    match: /^Antigravity专用$/i,
+    tip: '默认走「🚕 加州洛杉矶」；备选「🛟 AI稳定逃生通道」「🏠 家宽代理」「🌍 全球地区 (自选)」，也可切日区「🇯🇵 Taxi-东京软银」或「🇯🇵 Skyline 东京」',
   },
   {
     match: /大流量下载/,
-    tip: '开发者大文件下载分流，默认优先走「🇭🇰 BAGE-4TB」（4TB 大流量），其次切「✈️ 机场·新日备用」',
+    tip: '开发者大文件下载分流，默认优先「🇭🇰 v6vps-hk-cmin2-移动顶尖」（3TB 流量），其次「🚀 港新日高可用」或东京 2TB 节点，其余可走 DIRECT',
   },
   {
     match: /Apple\s*服务/i,
@@ -110,11 +90,19 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /社交媒体/,
-    tip: 'X、TikTok、LinkedIn 分流，默认走「🚀 港新日高可用」，需特定地区或更高纯净度可切家宽 / 全球地区',
+    tip: 'X、TikTok、LinkedIn 分流，默认走「🚀 港新日高可用」，也可切港日自建节点或「🌍 全球地区 (自选)」',
   },
   {
     match: /Google\s*搜索/i,
-    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切换 CMIN2 或加州洛杉矶',
+    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切「🇭🇰 v6vps-hk-cmin2-移动顶尖」、东京节点或「Antigravity专用」',
+  },
+  {
+    match: /DNS\s*出口/i,
+    tip: '境外加密 / 明文 DNS 出口，默认走「🌐 节点选择」；做 Claude 风控测试时可临时切到「Claude专用」',
+  },
+  {
+    match: /STUN\s*出口/i,
+    tip: 'WebRTC STUN 出口，默认走「🌐 节点选择」；注册 Claude 或付款等风控敏感操作可切「Claude专用」保持同出口',
   },
   {
     match: /全球地区|国家地区选择/,
