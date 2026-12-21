@@ -6,11 +6,7 @@ export interface ProxyGroupTipRule {
 export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   {
     match: /港新日高可用/,
-    tip: '主力高可用池：按「🇭🇰 v6vps-hk-cmin2-移动顶尖 → 🇯🇵 Taxi-东京软银 → 🇯🇵 Skyline 东京 → ✈️ 机场·新日备用」自动故障转移；移动端（iOS/Android）会额外优先「🇭🇰 CMIN2移动专线-IPV4」，同时作为 AI 逃生通道与家宽前置中继',
-  },
-  {
-    match: /CMIN2移动专线-IPV4|PEER1237/i,
-    tip: '移动端专用港线（香港移动 CMIN2，Hy2 / TUIC），只在移动端订阅中自动排在「🚀 港新日高可用」第一位',
+    tip: '主力高可用池：按「🇭🇰 v6vps-hk-cmin2-移动顶尖 → 🇯🇵 Taxi-东京软银 → 🇯🇵 Skyline 东京 → ✈️ 机场·新日备用」自动故障转移，同时作为 AI 逃生通道与家宽前置中继',
   },
   {
     match: /v6vps-hk-cmin2|v6vps/i,

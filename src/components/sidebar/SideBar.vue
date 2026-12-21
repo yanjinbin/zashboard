@@ -84,10 +84,7 @@
                 4. 宽带与 IPv6：本订阅已针对<span class="accent">移动宽带</span
                 >优化线路；建议宽带开通 <span class="accent">IPv6</span>，可启用<span class="accent"
                   >「🇭🇰 v6vps-hk-cmin2-移动顶尖」</span
-                >等 IPv6 专线节点并优化海外访问体验；移动端（iOS / Android）会自动优先<span
-                  class="accent"
-                  >「🇭🇰 CMIN2移动专线-IPV4」</span
-                >。
+                >等 IPv6 专线节点并优化海外访问体验。
               </p>
               <p class="rainbow-text pb-3">
                 5. 一顿午饭钱 30 元（20 元三网优化 vps.taxi + 10
