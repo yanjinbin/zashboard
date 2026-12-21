@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.35.0](https://github.com/yanjinbin/zashboard/compare/v4.34.0...v4.35.0) (2026-12-21)
+
+
+### Features
+
+* **tips:** sync proxy group tooltips and sidebar notice for merged v6vps and Tokyo groups ([d0c452c](https://github.com/yanjinbin/zashboard/commit/d0c452ce1528baa59daa37386d8131ccd60a1b97))
+
 ## [4.34.0](https://github.com/yanjinbin/zashboard/compare/v4.33.0...v4.34.0) (2026-12-16)
 
 
