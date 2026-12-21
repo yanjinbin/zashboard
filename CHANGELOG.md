@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.35.1](https://github.com/yanjinbin/zashboard/compare/v4.35.0...v4.35.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **tips:** remove CMIN2-IPV4 mobile group tooltip and sidebar notice ([50ed177](https://github.com/yanjinbin/zashboard/commit/50ed177ad7d2e5127965fbc886d9c5132e8097bc))
+
 ## [4.35.0](https://github.com/yanjinbin/zashboard/compare/v4.34.0...v4.35.0) (2026-12-21)
 
 
