@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.36.0](https://github.com/yanjinbin/zashboard/compare/v4.35.1...v4.36.0) (2026-12-23)
+
+
+### Features
+
+* **sidebar:** hide Shlii and VPS.Taxi entries by default ([e243cf5](https://github.com/yanjinbin/zashboard/commit/e243cf5bcb8d6f0f34bb2bf0653efbe3757a398c))
+
 ## [4.35.1](https://github.com/yanjinbin/zashboard/compare/v4.35.0...v4.35.1) (2026-12-21)
 
 
