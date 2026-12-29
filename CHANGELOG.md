@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [4.36.1](https://github.com/yanjinbin/zashboard/compare/v4.36.0...v4.36.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **tips:** sync proxy group tooltips and sidebar notice with current subscription ([26a139a](https://github.com/yanjinbin/zashboard/commit/26a139a019cfb06c82c107c05389190e44c7fa8b))
+
 ## [4.36.0](https://github.com/yanjinbin/zashboard/compare/v4.35.1...v4.36.0) (2026-12-23)
 
 
