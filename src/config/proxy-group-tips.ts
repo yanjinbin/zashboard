@@ -6,19 +6,15 @@ export interface ProxyGroupTipRule {
 export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   {
     match: /港新日高可用/,
-    tip: '主力高可用池：按「🇭🇰 v6vps-hk-cmin2-移动顶尖 → 🇯🇵 Taxi-东京软银 → 🇯🇵 Skyline 东京 → ✈️ 机场·新日备用」自动故障转移，同时作为 AI 逃生通道与家宽前置中继',
+    tip: '主力高可用池：默认按「🇭🇰 v6vps-hk-cmin2-移动顶尖 → 🇯🇵 Taxi-东京软银 → ✈️ 机场·新日备用」自动故障转移（电信 / 联通等非移动宽带自动优先「🇯🇵 Taxi-东京软银」），同时作为 AI 逃生通道与家宽前置中继',
   },
   {
     match: /v6vps-hk-cmin2|v6vps/i,
-    tip: '香港 v6vps 1/2 号机合并高可用池（3TB 流量，纯 IPv6 全三网 CMIN2，移动直连 43ms 零丢包），「🚀 港新日高可用」与「📥 大流量下载」首选，需开启 IPv6',
+    tip: '香港 v6vps 1/2 号机合并高可用池（3TB 流量，纯 IPv6 全三网 CMIN2，移动直连 43ms 零丢包），移动宽带下「🚀 港新日高可用」与「📥 大流量下载」首选，需开启 IPv6',
   },
   {
     match: /Taxi-?东京软银/i,
-    tip: '日本东京软银直连（vps.taxi，2TB 流量，纯 IPv4，移动 38ms / 单流 232M，AI 与日区流媒体全原生解锁）',
-  },
-  {
-    match: /Skyline\s*东京/i,
-    tip: '日本东京双栈落地（2TB 流量，IPv6 走 HE 回程，双栈 AI 与日区流媒体原生解锁），作日本备选出口',
+    tip: '日本东京软银直连（vps.taxi，2TB 流量，纯 IPv4，移动 38ms / 单流 232M，AI 与日区流媒体原生解锁）；电信 / 联通等非移动宽带自动排首位，同时作 DNS 与 STUN 出口首选',
   },
   {
     match: /AI\s*美西家宽注册节点/i,
@@ -58,11 +54,11 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /节点选择/,
-    tip: '海外兜底、Telegram 与加密 DNS 出口，默认走「🚀 港新日高可用」；也可直切「🇯🇵 Taxi-东京软银」「🇭🇰 v6vps-hk-cmin2-移动顶尖」或「✈️ 机场·新日备用」',
+    tip: '海外兜底与 Telegram 出口，默认走「🚀 港新日高可用」；也可直切「🇯🇵 Taxi-东京软银」「🇭🇰 v6vps-hk-cmin2-移动顶尖」「✈️ 机场·新日备用」「🏠 家宽代理」或「🌍 全球地区 (自选)」',
   },
   {
     match: /油管/,
-    tip: 'YouTube、Spotify、Apple TV 与 X 媒体；默认走「🚀 港新日高可用」，也可直选「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Skyline 东京」「🇯🇵 Taxi-东京软银」',
+    tip: 'YouTube、Spotify、Apple TV+ 与 X 媒体；默认走「🚀 港新日高可用」，也可直选「🇭🇰 v6vps-hk-cmin2-移动顶尖」或「🇯🇵 Taxi-东京软银」',
   },
   {
     match: /^Claude专用$/i,
@@ -74,11 +70,11 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /^Antigravity专用$/i,
-    tip: '默认走「🚕 加州洛杉矶」；备选「🛟 AI稳定逃生通道」「🏠 家宽代理」「🌍 全球地区 (自选)」，也可切日区「🇯🇵 Taxi-东京软银」或「🇯🇵 Skyline 东京」',
+    tip: 'Antigravity、Gemini 与 Google 账号专用，默认走「🚕 加州洛杉矶」；备选「🛟 AI稳定逃生通道」「🏠 家宽代理」「🌍 全球地区 (自选)」或日区「🇯🇵 Taxi-东京软银」',
   },
   {
     match: /大流量下载/,
-    tip: '开发者大文件下载分流，默认优先「🇭🇰 v6vps-hk-cmin2-移动顶尖」（3TB 流量），其次「🚀 港新日高可用」或东京 2TB 节点，其余可走 DIRECT',
+    tip: '开发者大文件下载分流，移动宽带默认优先「🇭🇰 v6vps-hk-cmin2-移动顶尖」（3TB 流量），非移动宽带自动优先「🇯🇵 Taxi-东京软银」（2TB 流量），备选「🚀 港新日高可用」或 DIRECT',
   },
   {
     match: /Apple\s*服务/i,
@@ -90,15 +86,15 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /Google\s*搜索/i,
-    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切「🇭🇰 v6vps-hk-cmin2-移动顶尖」、东京节点或「Antigravity专用」',
+    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Taxi-东京软银」或「Antigravity专用」',
   },
   {
     match: /DNS\s*出口/i,
-    tip: '境外加密 / 明文 DNS 出口，默认走「🌐 节点选择」；做 Claude 风控测试时可临时切到「Claude专用」',
+    tip: '境外加密 / 明文 DNS 出口（fallback 隐藏组），默认优先「🇯🇵 Taxi-东京软银」，故障时依次回退「Claude专用」「OpenAI专用」「Antigravity专用」',
   },
   {
     match: /STUN\s*出口/i,
-    tip: 'WebRTC STUN 出口，默认走「🌐 节点选择」；注册 Claude 或付款等风控敏感操作可切「Claude专用」保持同出口',
+    tip: '境外 WebRTC STUN 出口（fallback 隐藏组，大陆 IP 已直连），默认优先「🇯🇵 Taxi-东京软银」，故障时依次回退「Claude专用」「REJECT」「DIRECT」',
   },
   {
     match: /全球地区|国家地区选择/,

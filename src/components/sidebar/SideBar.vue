@@ -68,9 +68,10 @@
                 >即是最优化配置，一般无需手动切换。
               </p>
               <p class="pb-3">
-                2. 📺 油管组：默认选<span class="accent">「🚀 港新日高可用」</span>（v6vps-hk-cmin2
-                优先，自动容灾回退 Taxi-东京软银 / Skyline /
-                机场）；晚高峰(6点～11点)也可直接锁定<span class="accent"
+                2. 📺 油管组：默认选<span class="accent">「🚀 港新日高可用」</span>（移动优先
+                v6vps-hk-cmin2，电信 / 联通自动优先
+                Taxi-东京软银，故障自动回退另一方与机场）；晚高峰(6点～11点)也可直接锁定<span
+                  class="accent"
                   >「🇭🇰 v6vps-hk-cmin2-移动顶尖」</span
                 >或<span class="accent">「🇯🇵 Taxi-东京软银」</span>。
               </p>
@@ -81,10 +82,10 @@
                 >。落地节点与出口 IP 不变，经「🚀 港新日高可用」中继转发，链路更稳定。
               </p>
               <p class="pb-3">
-                4. 宽带与 IPv6：本订阅已针对<span class="accent">移动宽带</span
-                >优化线路；建议宽带开通 <span class="accent">IPv6</span>，可启用<span class="accent"
+                4. 宽带与 IPv6：订阅已按运营商自动匹配首推线路（移动优先<span class="accent"
                   >「🇭🇰 v6vps-hk-cmin2-移动顶尖」</span
-                >等 IPv6 专线节点并优化海外访问体验。
+                >，电信 / 联通自动优先<span class="accent">「🇯🇵 Taxi-东京软银」</span
+                >）；建议宽带开通 <span class="accent">IPv6</span> 以启用香港 CMIN2 专线节点。
               </p>
               <p class="rainbow-text pb-3">
                 5. 一顿午饭钱 30 元（20 元三网优化 vps.taxi + 10
