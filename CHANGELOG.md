@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [4.36.2](https://github.com/yanjinbin/zashboard/compare/v4.36.1...v4.36.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **tips:** add lumen mobile tooltip with China Telecom packet-loss warning ([9acbfb8](https://github.com/yanjinbin/zashboard/commit/9acbfb8e5ba2daeae46e79d5ffeb1ba4789d5bc9))
+* **tips:** rename Antigravity terminology to Gemini ([5a8cf04](https://github.com/yanjinbin/zashboard/commit/5a8cf047a43d7f8477bb9b5ac93e29822806462f))
+
 ## [4.36.1](https://github.com/yanjinbin/zashboard/compare/v4.36.0...v4.36.1) (2026-12-29)
 
 
