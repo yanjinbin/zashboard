@@ -197,7 +197,7 @@ const quickCleanDisabledHint = computed(() =>
 )
 
 const QUICK_CLEAN_TIP =
-  '功能：清理 DNS / FakeIP 缓存并平滑重载配置。\n适用：外网、YouTube、Google 或 OpenAI / Claude / Gemini / Antigravity 等 AI 服务突然异常时一键恢复。\n注意：若 Chrome 仍无法访问，请完全退出浏览器后重进。'
+  '功能：清理 DNS / FakeIP 缓存并平滑重载配置。\n适用：外网、YouTube、Google 或 OpenAI / Claude / Gemini 等 AI 服务突然异常时一键恢复。\n注意：若 Chrome 仍无法访问，请完全退出浏览器后重进。'
 
 const showQuickCleanTip = (e: Event) => {
   const tip = quickCleanDisabledHint.value || QUICK_CLEAN_TIP

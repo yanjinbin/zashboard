@@ -73,8 +73,8 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
     tip: '默认走「🚕 加州洛杉矶」；晚高峰切「🛟 AI稳定逃生通道」，也可切「🏠 家宽代理」或日区原生「🇯🇵 Taxi-东京软银」',
   },
   {
-    match: /^Antigravity专用$/i,
-    tip: 'Antigravity、Gemini 与 Google 账号专用，默认走「🚕 加州洛杉矶」；备选「🛟 AI稳定逃生通道」「🏠 家宽代理」「🌍 全球地区 (自选)」或日区「🇯🇵 Taxi-东京软银」',
+    match: /^(?:Gemini|Antigravity)专用$/i,
+    tip: 'Gemini 与 Google 账号专用，默认走「🚕 加州洛杉矶」；备选「🛟 AI稳定逃生通道」「🏠 家宽代理」「🌍 全球地区 (自选)」或日区「🇯🇵 Taxi-东京软银」',
   },
   {
     match: /大流量下载/,
@@ -90,11 +90,11 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /Google\s*搜索/i,
-    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Taxi-东京软银」或「Antigravity专用」',
+    tip: 'Google 搜索与泛域名流量，默认走「🚀 港新日高可用」，也可切「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Taxi-东京软银」或「Gemini专用」',
   },
   {
     match: /DNS\s*出口/i,
-    tip: '境外加密 / 明文 DNS 出口（fallback 隐藏组），默认优先「🇯🇵 Taxi-东京软银」，故障时依次回退「Claude专用」「OpenAI专用」「Antigravity专用」',
+    tip: '境外加密 / 明文 DNS 出口（fallback 隐藏组），默认优先「🇯🇵 Taxi-东京软银」，故障时依次回退「Claude专用」「OpenAI专用」「Gemini专用」',
   },
   {
     match: /STUN\s*出口/i,
