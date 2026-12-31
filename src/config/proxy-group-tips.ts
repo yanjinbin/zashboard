@@ -17,6 +17,10 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
     tip: '日本东京软银直连（vps.taxi，2TB 流量，纯 IPv4，移动 38ms / 单流 232M，AI 与日区流媒体原生解锁）；电信 / 联通等非移动宽带自动排首位，同时作 DNS 与 STUN 出口首选',
   },
   {
+    match: /lumen\s*移动快乐机|lumen/i,
+    tip: '新加坡 NexRoute 双栈直连（2TB 流量，移动 Lumen-CMI 65ms 零丢包），适合移动宽带日常与油管备选；电信不建议，丢包严重',
+  },
+  {
     match: /AI\s*美西家宽注册节点/i,
     tip: '选一个加州周边城市，作为你的 Claude 账号注册节点',
   },
@@ -54,11 +58,11 @@ export const PROXY_GROUP_TIPS: readonly ProxyGroupTipRule[] = [
   },
   {
     match: /节点选择/,
-    tip: '海外兜底与 Telegram 出口，默认走「🚀 港新日高可用」；也可直切「🇯🇵 Taxi-东京软银」「🇭🇰 v6vps-hk-cmin2-移动顶尖」「✈️ 机场·新日备用」「🏠 家宽代理」或「🌍 全球地区 (自选)」',
+    tip: '海外兜底与 Telegram 出口，默认走「🚀 港新日高可用」；也可直切「🇯🇵 Taxi-东京软银」「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇸🇬lumen移动快乐机」「✈️ 机场·新日备用」「🏠 家宽代理」「🌍 全球地区 (自选)」或各 AI 专用组',
   },
   {
     match: /油管/,
-    tip: 'YouTube、Spotify、Apple TV+ 与 X 媒体；默认走「🚀 港新日高可用」，也可直选「🇭🇰 v6vps-hk-cmin2-移动顶尖」或「🇯🇵 Taxi-东京软银」',
+    tip: 'YouTube、Spotify、Apple TV+ 与 X 媒体；默认走「🚀 港新日高可用」，也可直选「🇭🇰 v6vps-hk-cmin2-移动顶尖」「🇯🇵 Taxi-东京软银」或「🇸🇬lumen移动快乐机」',
   },
   {
     match: /^Claude专用$/i,
